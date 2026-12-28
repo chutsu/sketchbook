@@ -16,7 +16,7 @@ class ListNode:
     return str(self.value)
 
   def __repr__(self):
-    return self.value
+    return str(self.value)
 
 
 def print_list(head):

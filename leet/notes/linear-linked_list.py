@@ -1,4 +1,26 @@
 #!/usr/bin/env python3
+"""
+Linked List
+===========
+
+A linked list is a sequence of nodes where each node stores a value and a
+reference to the next node. Inserting or removing after a known node takes O(1)
+time, but finding an element takes O(n) because the list has to be walked from
+the head.
+
+These notes cover:
+
+- Removing all nodes with a target value. A dummy node in front of the head
+  means that removing the head is not a special case.
+- Detecting a loop with Floyd's tortoise and hare: one pointer moves one step
+  at a time and the other moves two, so they meet if there is a loop.
+- Finding where a loop starts: after the two pointers meet, move one pointer
+  from the head and one from the meeting point, one step at a time. They meet
+  at the start of the loop.
+- Reversing a list in-place by pointing each node at the previous one.
+
+All of these take O(n) time and O(1) extra space.
+"""
 
 
 class ListNode:
@@ -10,7 +32,7 @@ class ListNode:
     return str(self.value)
 
   def __repr__(self):
-    return self.value
+    return str(self.value)
 
 
 def remove_target(head, target):
@@ -34,7 +56,7 @@ def has_loop(head):
   tortoise = head
   hare = head
 
-  while tortoise is not None or hare is not None:
+  while hare is not None and hare.next is not None:
     tortoise = tortoise.next
     hare = hare.next.next
     if tortoise == hare:
@@ -48,14 +70,14 @@ def get_loop_start(head):
   hare = head
 
   # Check if there's a loop
-  while tortoise is not None or hare is not None:
+  while hare is not None and hare.next is not None:
     tortoise = tortoise.next
     hare = hare.next.next
     if tortoise == hare:
       break
 
   # No loop
-  if hare.next is None:
+  if hare is None or hare.next is None:
     return None
 
   # Find where the loop starts

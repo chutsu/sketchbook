@@ -1,4 +1,21 @@
 #!/usr/bin/env python3
+"""
+Array
+=====
+
+An array stores its elements next to each other in memory, so any element can
+be read or written by its index in O(1) time.
+
+These notes show how to insert into an array by hand:
+
+- Append to the end: O(1) amortized, nothing has to move
+- Prepend to the start: O(n), every element shifts right by one
+- Insert at an index: O(n), every element from that index on shifts right by
+  one
+
+When shifting, work from the end of the array backwards, so that no element is
+overwritten before it has been moved.
+"""
 
 # Append to end of array
 arr = [None] * 6

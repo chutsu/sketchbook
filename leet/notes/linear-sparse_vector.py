@@ -1,11 +1,23 @@
 #!/usr/bin/env python3
+"""
+Sparse Vector
+=============
+
+A sparse vector is a vector where most of the elements are zero. It can be
+stored compactly as a dictionary that maps each index to its value.
+
+To compute the dot product of two sparse vectors, loop over the vector with
+fewer stored elements and look up each index in the other one. Only indices
+stored in both vectors contribute to the result.
+"""
 
 
 class SparseVector:
   def __init__(self, nums):
     self.data = {}
     for i, val in enumerate(nums):
-      self.data[i] = val
+      if val != 0:
+        self.data[i] = val
 
   def dotProduct(self, vec):
     s = 0
