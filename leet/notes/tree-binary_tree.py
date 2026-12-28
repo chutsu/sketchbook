@@ -26,17 +26,17 @@ class Tree:
     self.root = root
 
 
-def tree_dfs(node):
+def tree_dfs_recursive(node):
   if node.value is None:
     return
 
   print(node.value)
 
   if node.left:
-    tree_dfs(node.left)
+    tree_dfs_recursive(node.left)
 
   if node.right:
-    tree_dfs(node.right)
+    tree_dfs_recursive(node.right)
 
 
 def tree_bfs_iterative(tree):
@@ -161,7 +161,7 @@ if __name__ == "__main__":
   A = TreeNode("A", B, C)
   t = Tree(A)
 
-  # tree_dfs(A)
+  # tree_dfs_recursive(A)
   # tree_bfs_iterative(t)
   # tree_dfs_iterative(t)
   # print(f"Max depth: {tree_max_depth(A)}")
