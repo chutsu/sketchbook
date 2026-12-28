@@ -9,7 +9,7 @@ The same word in the dictionary may be reused multiple times.
 """
 
 
-def dfs(self, s, word_set, memo):
+def dfs(s, word_set, memo):
   if s in memo:
     return memo[s]
 

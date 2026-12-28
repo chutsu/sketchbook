@@ -16,7 +16,7 @@ def pascals_triangle(num_rows):
     return [[1]]
 
   # Dynamically generate previous rows
-  prev_rows = self.generate(num_rows - 1)
+  prev_rows = pascals_triangle(num_rows - 1)
   prev_row = prev_rows[-1]
 
   # Current row

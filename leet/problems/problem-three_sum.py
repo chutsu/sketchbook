@@ -40,7 +40,7 @@ def three_sum(nums, target):
         while left < right and nums[right + 1] == nums[right]:
           right -= 1
 
-      elif current_sum < 0:
+      elif current_sum < target:
         left += 1
 
       else:

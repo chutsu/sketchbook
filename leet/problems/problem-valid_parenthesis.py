@@ -18,7 +18,7 @@ def valid_parenthesis(s):
 
   stack = []
   for x in s:
-    if len(stack) and symbols[stack[-1]] == x:
+    if len(stack) and symbols.get(stack[-1]) == x:
       stack.pop()
     else:
       stack.append(x)
