@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+from types import SimpleNamespace
+
 import numpy as np
 from numpy import sqrt
 from numpy import eye
@@ -131,7 +133,8 @@ def quat_delta(dalpha):
   """Form quaternion from small angle rotation vector dalpha"""
   half_norm = 0.5 * norm(dalpha)
   scalar = cos(half_norm)
-  vector = sinc(half_norm) * 0.5 * dalpha
+  # Note: numpy defines sinc(x) as sin(pi * x) / (pi * x)
+  vector = sinc(half_norm / np.pi) * 0.5 * dalpha
 
   dqw = scalar
   dqx, dqy, dqz = vector
@@ -157,7 +160,7 @@ def quat_integrate(q_k, w, dt):
     q_scalar = 1.0
     q_vec = [0.0, 0.0, 0.0]
 
-  q_kp1 = quat_mul(q_k, np.array([q_scalar, q_vec]))
+  q_kp1 = quat_mul(q_k, np.array([q_scalar, *q_vec]))
   return q_kp1
 
 
@@ -387,3 +390,26 @@ if __name__ == "__main__":
   assert np.allclose(quat2rot(q) @ x, [0.0, 1.0, 0.0])
   assert np.allclose(quat_mul(q, quat_inv(q)), [1.0, 0.0, 0.0, 0.0])
   print(quat_rot(q, x))
+
+  # Preintegrate 1 second of constant acceleration without rotation
+  imu_buf = ImuBuffer()
+  for k in range(1001):
+    imu_buf.add(sec2ts(k * 1e-3), np.array([1.0, 2.0, 3.0]), zeros(3))
+
+  imu_params = SimpleNamespace(noise_acc=0.08,
+                               noise_gyr=0.004,
+                               noise_ba=4e-5,
+                               noise_bg=2e-6)
+  pint = ImuPreintegrator(imu_buf, imu_params, zeros(3), zeros(3))
+  assert np.allclose(pint.dr, [0.5, 1.0, 1.5])
+  assert np.allclose(pint.dv, [1.0, 2.0, 3.0])
+  assert np.allclose(pint.dq, [1.0, 0.0, 0.0, 0.0])
+
+  # Rotate by 90 degrees about the z-axis in 1 second
+  imu_buf = ImuBuffer()
+  for k in range(1001):
+    imu_buf.add(sec2ts(k * 1e-3), zeros(3), np.array([0.0, 0.0, theta]))
+
+  pint = ImuPreintegrator(imu_buf, imu_params, zeros(3), zeros(3))
+  assert np.allclose(pint.dq, q)
+  print(pint.dq)

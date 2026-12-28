@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os
-
 import cv2
 import scipy
 import numpy as np
@@ -204,60 +202,54 @@ def shi_tomasi_corner(image_gray, **kwargs):
   return filtered_corners
 
 
-def test_harris_corner(self):
+def checker_board(num_squares=4, square_size=16):
+  """Create a grayscale checker board image"""
+  board = np.indices((num_squares, num_squares)).sum(axis=0) % 2
+  image = np.kron(board, np.ones((square_size, square_size))) * 255
+  return image.astype(np.uint8)
+
+
+def draw_corners(image_gray, corners):
+  """Draw corners on image"""
+  img = cv2.cvtColor(image_gray, cv2.COLOR_GRAY2BGR)
+  for x, y in corners:
+    img[x, y] = [0, 0, 255]
+  return img
+
+
+def check_corners(corners, num_squares=4, square_size=16, tol=1):
+  """Check there is one corner near every inner corner of the checker board"""
+  assert len(corners) == (num_squares - 1)**2
+  for i in range(1, num_squares):
+    for j in range(1, num_squares):
+      gnd = np.array([i, j]) * square_size - 0.5
+      assert min(np.abs(np.array(c) - gnd).max() for c in corners) <= tol
+
+
+def test_harris_corner():
   """Test harris_corner()"""
-  img_file = "./test_data/images/checker_board-5x5.png"
-  img_path = os.path.join(SCRIPT_DIR, img_file)
-  img  = cv2.imread(img_path)
-  img_gray  = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-  corners = harris_corner(img_gray)
-
-  assert img is not None
-  for corner in corners:
-    x = int(corner[0])
-    y = int(corner[1])
-    img[x, y] = [0, 0, 255]
+  image = checker_board()
+  corners = harris_corner(image)
+  check_corners(corners)
 
   debug = False
   if debug:
-    cv2.imshow("Image", img)
+    cv2.imshow("Image", draw_corners(image, corners))
     cv2.waitKey(0)
 
-  self.assertTrue(len(corners))
 
-
-def test_shi_tomasi_corner(self):
+def test_shi_tomasi_corner():
   """Test shi_tomasi_corner()"""
-  img_file = "./test_data/images/checker_board-5x5.png"
-  img_path = os.path.join(SCRIPT_DIR, img_file)
-  img = cv2.imread(img_path)
-  assert img is not None
+  image = checker_board()
+  corners = shi_tomasi_corner(image)
+  check_corners(corners)
 
-  img_gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-  corners = shi_tomasi_corner(img_gray)
-  for corner in corners:
-    x, y = corner
-    img[x, y] = [0, 0, 255]
-
-  # print(f"num corners: {len(corners)}")
   debug = False
   if debug:
-    cv2.imshow("Image", img)
+    cv2.imshow("Image", draw_corners(image, corners))
     cv2.waitKey(0)
-
-  self.assertTrue(len(corners))
 
 
 if __name__ == "__main__":
-  # Detect corners on a 4x4 checker board with 16 pixel squares
-  board = np.indices((4, 4)).sum(axis=0) % 2
-  image = np.kron(board, np.ones((16, 16))) * 255
-  image = image.astype(np.uint8)
-
-  corners = harris_corner(image)
-  assert len(corners) == 9
-  print(f"Harris corners: {corners}")
-
-  corners = shi_tomasi_corner(image)
-  assert len(corners) == 9
-  print(f"Shi-Tomasi corners: {corners}")
+  test_harris_corner()
+  test_shi_tomasi_corner()
