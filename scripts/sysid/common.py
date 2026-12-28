@@ -405,3 +405,12 @@ def plot_imu(time, w, a):
     plt.xlabel("Time [s]")
     plt.ylabel("Acceleration [ms^-2]")
     plt.legend(loc=0)
+
+
+if __name__ == "__main__":
+    # Interpolate a signal sampled at 0s and 1s
+    target_ts = np.array([0.0, 1.0e9])
+    target_data = np.array([[0.0, 0.0, 0.0], [1.0, 2.0, 3.0]])
+    ts, data = lerp_data(np.array([0.5e9]), target_ts, target_data)
+    assert np.allclose(data, [[0.5, 1.0, 1.5]])
+    assert np.allclose(quat2euler([1.0, 0.0, 0.0, 0.0]), [0.0, 0.0, 0.0])

@@ -718,3 +718,10 @@ def test_mav_trajectory_control():
 
         t += dt
         idx += 1
+
+
+if __name__ == "__main__":
+  test_mav_attitude_control()
+  test_mav_velocity_control()
+  test_mav_position_control()
+  test_mav_trajectory_control()

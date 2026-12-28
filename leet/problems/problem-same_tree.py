@@ -36,3 +36,13 @@ def is_same(p, q):
     return check(a.left, b.left) and check(a.right, b.right)
 
   return check(p, q)
+
+
+if __name__ == "__main__":
+  p = TreeNode(1, TreeNode(2), TreeNode(3))
+  q = TreeNode(1, TreeNode(2), TreeNode(3))
+  assert is_same(p, q) is True
+
+  p = TreeNode(1, TreeNode(2))
+  q = TreeNode(1, None, TreeNode(2))
+  assert is_same(p, q) is False

@@ -99,11 +99,12 @@ class RandomizedSet():
     return random.choice(self.data)
 
 
-randset = RandomizedSet()
-assert randset.insert(1) == True
-assert randset.remove(2) == False
-assert randset.insert(2) == True
-randset.getRandom()
-assert randset.remove(1) == True
-assert randset.insert(2) == False
-randset.getRandom()
+if __name__ == "__main__":
+  randset = RandomizedSet()
+  assert randset.insert(1) == True
+  assert randset.remove(2) == False
+  assert randset.insert(2) == True
+  randset.getRandom()
+  assert randset.remove(1) == True
+  assert randset.insert(2) == False
+  randset.getRandom()

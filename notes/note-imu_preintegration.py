@@ -376,3 +376,14 @@ def estimate_scale(vision_data, imu_data, imu_params):
   scale = x[-1] / 100.0
 
   return scale
+
+
+if __name__ == "__main__":
+  # Rotate the x-axis by 90 degrees about the z-axis
+  theta = np.pi / 2.0
+  q = np.array([cos(theta / 2.0), 0.0, 0.0, sin(theta / 2.0)])
+  x = np.array([1.0, 0.0, 0.0])
+  assert np.allclose(quat_rot(q, x), [0.0, 1.0, 0.0])
+  assert np.allclose(quat2rot(q) @ x, [0.0, 1.0, 0.0])
+  assert np.allclose(quat_mul(q, quat_inv(q)), [1.0, 0.0, 0.0, 0.0])
+  print(quat_rot(q, x))

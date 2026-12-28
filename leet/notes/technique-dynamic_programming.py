@@ -126,3 +126,7 @@ Strategic Approach to Dynamic Programming
    problem. Question to ask are "What state(s) can I find the answer to without
    using dynamic programming?"
 """
+
+
+if __name__ == "__main__":
+  print(__doc__)

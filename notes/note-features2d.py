@@ -246,3 +246,18 @@ def test_shi_tomasi_corner(self):
     cv2.waitKey(0)
 
   self.assertTrue(len(corners))
+
+
+if __name__ == "__main__":
+  # Detect corners on a 4x4 checker board with 16 pixel squares
+  board = np.indices((4, 4)).sum(axis=0) % 2
+  image = np.kron(board, np.ones((16, 16))) * 255
+  image = image.astype(np.uint8)
+
+  corners = harris_corner(image)
+  assert len(corners) == 9
+  print(f"Harris corners: {corners}")
+
+  corners = shi_tomasi_corner(image)
+  assert len(corners) == 9
+  print(f"Shi-Tomasi corners: {corners}")

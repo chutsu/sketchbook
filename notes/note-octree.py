@@ -511,3 +511,8 @@ def test_octree():
     assert len(octree_points) == 100
     assert len(octree_bboxes) > 0
 
+
+if __name__ == "__main__":
+  test_plane()
+  test_frustum()
+  test_octree()

@@ -27,3 +27,7 @@ visits states multiple times, but this is not the case, since in a tree most of
 the nodes are in the bottom level, so it does not matter much if the upper
 levels are visited multiple times.
 """
+
+
+if __name__ == "__main__":
+  print(__doc__)

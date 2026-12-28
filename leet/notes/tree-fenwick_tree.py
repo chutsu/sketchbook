@@ -37,13 +37,15 @@ class FenwickTree:
   def range_query(self, left, right):
     return self.query(right) - self.query(left - 1)
 
-arr = [5, 2, 9, -3, 5, 20, 10, -7]
-ftree = FenwickTree(8)
-for i, val in enumerate(arr):
-  ftree.update(i, val)
 
-print(arr)
-print(ftree.tree)
-print(ftree.query(1))
-print(ftree.query(2))
-print(ftree.range_query(1, 2))
+if __name__ == "__main__":
+  arr = [5, 2, 9, -3, 5, 20, 10, -7]
+  ftree = FenwickTree(8)
+  for i, val in enumerate(arr):
+    ftree.update(i, val)
+
+  print(arr)
+  print(ftree.tree)
+  print(ftree.query(1))
+  print(ftree.query(2))
+  print(ftree.range_query(1, 2))

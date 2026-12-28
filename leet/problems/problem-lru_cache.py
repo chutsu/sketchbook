@@ -101,3 +101,16 @@ class LRUCache:
       lru = self.left.next
       self._remove(lru)
       del self.cache[lru.key]
+
+
+if __name__ == "__main__":
+  cache = LRUCache(2)
+  cache.put(1, 1)
+  cache.put(2, 2)
+  assert cache.get(1) == 1
+  cache.put(3, 3)  # Evicts key 2
+  assert cache.get(2) == -1
+  cache.put(4, 4)  # Evicts key 1
+  assert cache.get(1) == -1
+  assert cache.get(3) == 3
+  assert cache.get(4) == 4

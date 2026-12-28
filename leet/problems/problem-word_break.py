@@ -30,3 +30,9 @@ def word_break(s, word_dict):
   memo = {}
   word_set = set(word_dict)
   return dfs(s, word_set, memo)
+
+
+if __name__ == "__main__":
+  assert word_break("leetcode", ["leet", "code"]) is True
+  assert word_break("applepenapple", ["apple", "pen"]) is True
+  assert word_break("catsandog", ["cats", "dog", "sand", "and", "cat"]) is False

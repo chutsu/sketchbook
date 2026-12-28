@@ -13,18 +13,20 @@ zero it contributes nothing, so the whole inner loop can be skipped.
 """
 import numpy as np
 
-A = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
-B = np.array([[1, 2], [4, 5], [7, 8]])
 
-res = np.zeros((3, 2))
+if __name__ == "__main__":
+  A = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+  B = np.array([[1, 2], [4, 5], [7, 8]])
 
-for i in range(A.shape[0]):
-  for j in range(A.shape[1]):
-    if A[i, j] == 0.0:
-      continue
+  res = np.zeros((3, 2))
 
-    for k in range(B.shape[1]):
-      res[i, k] += A[i, j] * B[j, k]
+  for i in range(A.shape[0]):
+    for j in range(A.shape[1]):
+      if A[i, j] == 0.0:
+        continue
 
-print(res)
-print(A @ B)
+      for k in range(B.shape[1]):
+        res[i, k] += A[i, j] * B[j, k]
+
+  print(res)
+  print(A @ B)

@@ -47,26 +47,27 @@ def dijkstra(graph, start, goal):
   return path, weights[goal]
 
 
-# --- Example Usage ---
-graph = {
-    'A': {
-        'B': 4,
-        'C': 2
-    },
-    'B': {
-        'D': 3,
-        'E': 1
-    },
-    'C': {
-        'B': 1,
-        'D': 5
-    },
-    'D': {
-        'E': 1
-    },
-    'E': {},
-}
+if __name__ == "__main__":
+  # --- Example Usage ---
+  graph = {
+      'A': {
+          'B': 4,
+          'C': 2
+      },
+      'B': {
+          'D': 3,
+          'E': 1
+      },
+      'C': {
+          'B': 1,
+          'D': 5
+      },
+      'D': {
+          'E': 1
+      },
+      'E': {},
+  }
 
-path, cost = dijkstra(graph, 'A', 'E')
-print(f"Shortest Path: {path} with total cost: {cost}")
-# Output: Shortest Path: ['A', 'C', 'B', 'E'] with total cost: 4
+  path, cost = dijkstra(graph, 'A', 'E')
+  print(f"Shortest Path: {path} with total cost: {cost}")
+  # Output: Shortest Path: ['A', 'C', 'B', 'E'] with total cost: 4

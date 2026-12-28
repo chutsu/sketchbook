@@ -34,10 +34,11 @@ def combination_sum(candidates, target):
   return results
 
 
-candidates = [2, 3, 6, 7]
-target = 7
-print(combination_sum(candidates, target))
+if __name__ == "__main__":
+  candidates = [2, 3, 6, 7]
+  target = 7
+  print(combination_sum(candidates, target))
 
-candidates = [2, 3, 5]
-target = 8
-print(combination_sum(candidates, target))
+  candidates = [2, 3, 5]
+  target = 8
+  print(combination_sum(candidates, target))

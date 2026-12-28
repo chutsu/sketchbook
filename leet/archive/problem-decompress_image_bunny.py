@@ -55,15 +55,16 @@ def h2c(byte, end=""):
   return result
 
 
-index = 0
-image = []
-for i in range(height):
-  image_row = []
-  for j in range(18):
-    byte = data[index]
-    index += 1
-    image_row.append(h2c(byte))
-  image.append("".join(image_row))
+if __name__ == "__main__":
+  index = 0
+  image = []
+  for i in range(height):
+    image_row = []
+    for j in range(18):
+      byte = data[index]
+      index += 1
+      image_row.append(h2c(byte))
+    image.append("".join(image_row))
 
-for row in image:
-  print(row)
+  for row in image:
+    print(row)

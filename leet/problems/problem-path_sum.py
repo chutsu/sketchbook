@@ -10,6 +10,13 @@ A leaf is a node with no children.
 """
 
 
+class TreeNode:
+  def __init__(self, val, left=None, right=None):
+    self.val = val
+    self.left = left
+    self.right = right
+
+
 def dfs(node, target_sum, target_paths, path):
   if node is None:
     return
@@ -40,3 +47,22 @@ def has_path_sum(root, target_sum):
   target_paths = []
   dfs(root, target_sum, target_paths, [root])
   return len(target_paths)
+
+
+if __name__ == "__main__":
+  # Tree:
+  #       5
+  #      / \
+  #     4   8
+  #    /   / \
+  #   11  13  4
+  #  / \
+  # 7   2
+  n11 = TreeNode(11, TreeNode(7), TreeNode(2))
+  n4 = TreeNode(4, n11)
+  n8 = TreeNode(8, TreeNode(13), TreeNode(4))
+  root = TreeNode(5, n4, n8)
+
+  assert has_path_sum(root, 22)
+  assert not has_path_sum(root, 5)
+  assert not has_path_sum(None, 0)

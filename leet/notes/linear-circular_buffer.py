@@ -74,3 +74,18 @@ class CircularBuffer:
 
   def is_empty(self):
     return self.size == 0
+
+
+if __name__ == "__main__":
+  # Same steps as in "Tracing Through" above
+  buf = CircularBuffer(4)
+  buf.write("a")
+  buf.write("b")
+  buf.write("c")
+  assert buf.read() == "a"
+  buf.write("d")
+  buf.write("e")
+  assert buf.is_full()
+  assert buf.read() == "b"
+  assert buf.head == 2
+  print(buf.buffer)

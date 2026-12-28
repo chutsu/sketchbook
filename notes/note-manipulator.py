@@ -95,3 +95,23 @@ def fwdkinspace(M, S_list, theta_list):
     T = poe(S, theta) @ T
 
   return T
+
+
+if __name__ == "__main__":
+  # Same example as in fwdkinspace()
+  M = np.array([[-1, 0,  0, 0],
+                [ 0, 1,  0, 6],
+                [ 0, 0, -1, 2],
+                [ 0, 0,  0, 1]])
+  S_list = np.array([[0, 0,  1,  4, 0,    0],
+                     [0, 0,  0,  0, 1,    0],
+                     [0, 0, -1, -6, 0, -0.1]])
+  theta_list = np.array([np.pi / 2.0, 3, np.pi])
+  T_expected = np.array([[0, 1,  0,         -5],
+                         [1, 0,  0,          4],
+                         [0, 0, -1, 1.68584073],
+                         [0, 0,  0,          1]])
+
+  T = fwdkinspace(M, S_list, theta_list)
+  assert np.allclose(T, T_expected)
+  print(T)

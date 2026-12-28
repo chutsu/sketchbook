@@ -55,6 +55,7 @@ def gas_station(gas, cost):
   return start_index
 
 
-gas = [1, 2, 3, 4, 5]
-cost = [3, 4, 5, 1, 2]
-assert gas_station(gas, cost) == 3
+if __name__ == "__main__":
+  gas = [1, 2, 3, 4, 5]
+  cost = [3, 4, 5, 1, 2]
+  assert gas_station(gas, cost) == 3

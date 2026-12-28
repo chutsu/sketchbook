@@ -78,12 +78,13 @@ class UnionFind:
     return 1
 
 
-uf = UnionFind(9)
+if __name__ == "__main__":
+  uf = UnionFind(9)
 
-uf.union(0, 2)
-uf.union(1, 4)
-uf.union(1, 5)
-uf.union(2, 3)
-uf.union(2, 7)
-uf.union(4, 8)
-uf.union(5, 8)
+  uf.union(0, 2)
+  uf.union(1, 4)
+  uf.union(1, 5)
+  uf.union(2, 3)
+  uf.union(2, 7)
+  uf.union(4, 8)
+  uf.union(5, 8)

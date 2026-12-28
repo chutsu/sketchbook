@@ -41,6 +41,7 @@ def min_subarray(nums, target):
   return result if result != float("inf") else 0
 
 
-target = 7
-nums = [2, 3, 1, 2, 4, 3]
-assert min_subarray(nums, target) == 2
+if __name__ == "__main__":
+  target = 7
+  nums = [2, 3, 1, 2, 4, 3]
+  assert min_subarray(nums, target) == 2

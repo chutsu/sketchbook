@@ -50,3 +50,12 @@ def kruskals(num_nodes, edges):
       mst_edges.append((u, v, weight))
 
   return mst_weight, mst_edges
+
+
+if __name__ == "__main__":
+  # Edges are [u, v, weight]
+  edges = [[0, 1, 1], [1, 2, 2], [0, 2, 3], [2, 3, 4], [1, 3, 5]]
+  mst_weight, mst_edges = kruskals(4, edges)
+  assert mst_weight == 7
+  assert mst_edges == [(0, 1, 1), (1, 2, 2), (2, 3, 4)]
+  print(f"MST weight: {mst_weight}, edges: {mst_edges}")

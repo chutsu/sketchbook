@@ -98,3 +98,7 @@ number of radix digits.
 **Bucket sort**: When you can guarantee that your input is approximately
 uniformly distributed.
 """
+
+
+if __name__ == "__main__":
+  print(__doc__)
