@@ -1,74 +1,12 @@
 #!/usr/bin/env python3
-r"""
+"""
 Graph Search
 ============
 
+Notes on DFS and BFS are in their own files:
 
-Depth first search (DFS)
-------------------------
-
-DFS stand for "Depth First Search", it starts the traversal from the root node
-and explore the search as far as possible from the root node, i.e. depth wise.
-
-::
-
-          A
-         / \
-        B   C
-       /   / \
-      D   E   F
-
-    A, B, D, C, E, F
-
-DFS can be done with the help of a ``STACK`` (LIFO) implementation. The
-algorithm works in two stages, in teh first stage the visited vertices are
-pushed onto the stack, and alter on when there is no vertex further to visite
-those are popped off.
-
-DFS is faster than BFS and requires less memeory compared to BFS.
-
-Applications of DFS include:
-
-- Cycle detection
-- Connectivity testing
-- Finding a path between V and W in the graph
-- Useful in finding spanning trees & forest
-
-The disavange of using DFS is that it is not so useful in finding the shortest
-path. It is uesd to perfrom a traversal of a general graph and the idea of DFS
-is to make a path as long as possible and backtrack to add branches also as
-long as possible.
-
-
-Breadth First Search (BFS)
---------------------------
-
-BFS stand for "Breadth First Search", starts traversal from the root node and
-then explore the search in the level by level manner, i.e. as close as possible
-from the root node.
-
-BFS can be done with the help of a ``QUEUE`` (FIFO) implementation. This
-algorithm works in single stage. The visited vertices are removed from the
-queue and then displayed at once.
-
-BFS is slower than DFS and requires more memory.
-
-Applications of BFS includes:
-
-- Finding the shortest path
-- Single source and All pairs of shortest paths
-- Spanning Tree
-- In connectivity
-
-::
-
-          A
-         / \
-        B   C
-       /   / \
-      D   E   F
-
-    A, B, C, D, E, F
+- Depth first search (DFS): graph-dfs.py
+- Breadth first search (BFS): graph-bfs.py
 
 
 Iterative Deepening Depth First Search (IDDFS)
