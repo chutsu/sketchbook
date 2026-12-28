@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-LeetCode 55: JumpGame
+LeetCode 55: Jump Game
 
 You are given an integer array nums. You are initially positioned at the
 array's first index, and each element in the array represents your maximum jump
@@ -8,13 +8,24 @@ length at that position.
 
 Return true if you can reach the last index, or false otherwise.
 
+-------------------------------------------------------------------------------
 
-Input: nums = [2, 3, 1, 1, 4]
-Output: true
-Explanation: You can reach the last index from the first:
-  Starting at index 0 with max jump length of 2: 0 -> 2
-  Starting at index 2 with max jump length of 1: 2 -> 3
-  Starting at index 3 with max jump length of 1: 3 -> 4
+Example:
+
+Input:
+
+  nums = [2, 3, 1, 1, 4]
+
+Output:
+
+  true
+
+Explanation:
+
+  You can reach the last index from the first:
+    Starting at index 0 with max jump length of 2: 0 -> 2
+    Starting at index 2 with max jump length of 1: 2 -> 3
+    Starting at index 3 with max jump length of 1: 3 -> 4
 """
 
 

@@ -51,7 +51,6 @@ Example:
   myCircularDeque.deleteLast();   // return True
   myCircularDeque.insertFront(4); // return True
   myCircularDeque.getFront();     // return 4
-
 """
 
 

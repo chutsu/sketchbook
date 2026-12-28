@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""
+LeetCode 46: Permutations
+
+Given an array nums of distinct integers, return all the possible permutations.
+You can return the answer in any order.
+"""
 
 
 def backtrack(nums, visited, results, path):

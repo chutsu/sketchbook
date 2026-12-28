@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+"""
+LeetCode 1: Two Sum
+
+Given an array of integers nums and an integer target, return the indices of
+the two numbers such that they add up to target.
+
+You may assume that each input has exactly one solution, and you may not use
+the same element twice.
+"""
 
 
 def two_sum_with_map(nums, target):

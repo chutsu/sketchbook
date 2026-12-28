@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+"""
+LeetCode 21: Merge Two Sorted Lists
+
+Given two sorted lists list1 and list2, merge them into one sorted list.
+"""
 
 if __name__ == "__main__":
   list1 = [1, 2, 4]

@@ -8,7 +8,7 @@ shifting the remaining elements to the right.
 Note that elements beyond the length of the original array are not written. Do
 the above modifications to the input array in place and do not return anything.
 
---------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
 
 Example 1:
 
@@ -20,7 +20,7 @@ Output:
 
   [1,0,0,2,3,0,0,4]
 
---------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
 
 Example 2:
 
@@ -31,7 +31,6 @@ Input:
 Output:
 
   [1,2,3]
-
 """
 
 

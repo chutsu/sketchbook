@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
-# LeetCode 62: Unique Paths [Medium]
+"""
+LeetCode 62: Unique Paths
+
+There is a robot on an m x n grid, initially located at the top-left corner.
+The robot tries to move to the bottom-right corner, and can only move either
+down or right at any point in time.
+
+Given the two integers m and n, return the number of possible unique paths that
+the robot can take to reach the bottom-right corner.
+"""
 
 
 def dfs(m, n, i, j, results):

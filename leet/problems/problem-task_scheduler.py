@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """
 LeetCode 621: Task Scheduler
-----------------------------
 
 Given a characters array tasks, representing the tasks a CPU needs to do, where
 each letter represents a different task. Tasks could be done in any order. Each
@@ -15,12 +14,22 @@ be at least n units of time between any two same tasks.
 Return the least number of units of times that the CPU will take to finish all
 the given tasks.
 
-Input: tasks = ["A","A","A","B","B","B"], n = 2
-Output: 8
+-------------------------------------------------------------------------------
+
+Example:
+
+Input:
+
+  tasks = ["A","A","A","B","B","B"], n = 2
+
+Output:
+
+  8
 
 Explanation:
-A -> B -> idle -> A -> B -> idle -> A -> B
-There is at least 2 units of time between any two same tasks.
+
+  A -> B -> idle -> A -> B -> idle -> A -> B
+  There is at least 2 units of time between any two same tasks.
 """
 from collections import Counter
 import heapq

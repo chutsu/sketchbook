@@ -1,4 +1,17 @@
 #!/usr/bin/env python3
+"""
+LeetCode 721: Accounts Merge
+
+Given a list of accounts where the first element of accounts[i] is a name, and
+the rest of the elements are emails belonging to that account, merge the
+accounts.
+
+Two accounts belong to the same person if they share at least one email. Two
+accounts with the same name may still belong to different people.
+
+Return the merged accounts, where the first element of each account is the
+name, and the rest of the elements are the emails in sorted order.
+"""
 from collections import defaultdict
 import pprint
 

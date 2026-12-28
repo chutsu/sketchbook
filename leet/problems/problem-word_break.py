@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-# LeetCode 139: Word Break [Medium]
+"""
+LeetCode 139: Word Break
+
+Given a string s and a dictionary of strings word_dict, return true if s can be
+segmented into a space-separated sequence of one or more dictionary words.
+
+The same word in the dictionary may be reused multiple times.
+"""
 
 
 def dfs(self, s, word_set, memo):

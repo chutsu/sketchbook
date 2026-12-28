@@ -13,7 +13,6 @@ matrix in the same row-traversing order as they were.
 
 If the reshape operation with given parameters is possible and legal, output
 the new reshaped matrix; Otherwise, output the original matrix.
-
 """
 
 

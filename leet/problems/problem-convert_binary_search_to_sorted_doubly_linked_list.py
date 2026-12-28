@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-LeetCode 426: Convert binary search tree to sorted circular doubly linked list
+LeetCode 426: Convert Binary Search Tree to Sorted Doubly Linked List
 
 Convert a Binary Search Tree to a sorted Circular Doubly-Linked List in place.
 

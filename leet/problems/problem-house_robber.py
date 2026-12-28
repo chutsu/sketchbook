@@ -12,7 +12,7 @@ Given an integer array nums representing the amount of money of each house,
 return the maximum amount of money you can rob tonight without alerting the
 police.
 
---------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
 
 Example 1:
 
@@ -24,10 +24,12 @@ Output:
 
   4
 
-Explanation: Rob house 1 (money = 1) and then rob house 3 (money = 3).
-Total amount you can rob = 1 + 3 = 4.
+Explanation:
 
---------------------------------------------------------------------------------
+  Rob house 1 (money = 1) and then rob house 3 (money = 3).
+  Total amount you can rob = 1 + 3 = 4.
+
+-------------------------------------------------------------------------------
 
 Example 2:
 
@@ -39,8 +41,10 @@ Output:
 
   12
 
-Explanation: Rob house 1 (money = 2), rob house 3 (money = 9) and rob house 5
-(money = 1). Total amount you can rob = 2 + 9 + 1 = 12.
+Explanation:
+
+  Rob house 1 (money = 2), rob house 3 (money = 9) and rob house 5
+  (money = 1). Total amount you can rob = 2 + 9 + 1 = 12.
 """
 
 

@@ -53,8 +53,10 @@ Explanation:
     40 = XL as 10 (X) less of 50 (L)
      9 = IX as 1 (I) less of 10 (X)
 
-Note: 49 is not 1 (I) less of 50 (L) because the conversion is based on decimal
-places
+Note:
+
+  49 is not 1 (I) less of 50 (L) because the conversion is based on
+  decimal places.
 
 -------------------------------------------------------------------------------
 
@@ -70,8 +72,8 @@ Output:
 
 Explanation:
 
-50 = L
-8 = VIII
+  50 = L
+  8 = VIII
 
 -------------------------------------------------------------------------------
 
@@ -91,7 +93,6 @@ Explanation:
    900 = CM
     90 = XC
      4 = IV
-
 """
 
 

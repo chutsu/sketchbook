@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-LeetCode 661. Image Smoother
+LeetCode 661: Image Smoother
 
 An image smoother is a filter of the size 3 x 3 that can be applied to each
 cell of an image by rounding down the average of the cell and the eight

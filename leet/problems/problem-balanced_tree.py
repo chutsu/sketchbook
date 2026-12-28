@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-LeetCode 110: Balance Binary Tree
+LeetCode 110: Balanced Binary Tree
 
 Given a binary tree, determine if it is height-balanced.
 

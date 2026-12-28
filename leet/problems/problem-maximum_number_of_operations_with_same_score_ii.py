@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-LeetCode 3040: Maximum number of operations with same score II
+LeetCode 3040: Maximum Number of Operations With the Same Score II
 
 Given an array of integers called nums, you can perform any of the following
 operation while nums contains at least 2 elements:
 
-    Choose the first two elements of nums and delete them.
-    Choose the last two elements of nums and delete them.
-    Choose the first and the last elements of nums and delete them.
+- Choose the first two elements of nums and delete them.
+- Choose the last two elements of nums and delete them.
+- Choose the first and the last elements of nums and delete them.
 
 The score of the operation is the sum of the deleted elements.
 
@@ -29,12 +29,14 @@ Output:
 
   3
 
-Explanation: We perform the following operations:
-- Delete the first two elements, with score 3 + 2 = 5, nums = [1,2,3,4].
-- Delete the first and the last elements, with score 1 + 4 = 5, nums = [2,3].
-- Delete the first and the last elements, with score 2 + 3 = 5, nums = [].
+Explanation:
 
-We are unable to perform any more operations as nums is empty.
+  We perform the following operations:
+  - Delete the first two elements, with score 3 + 2 = 5, nums = [1,2,3,4].
+  - Delete the first and the last elements, with score 1 + 4 = 5, nums = [2,3].
+  - Delete the first and the last elements, with score 2 + 3 = 5, nums = [].
+
+  We are unable to perform any more operations as nums is empty.
 
 -------------------------------------------------------------------------------
 
@@ -48,11 +50,13 @@ Output:
 
   2
 
-Explanation: We perform the following operations:
-- Delete the first two elements, with score 3 + 2 = 5, nums = [6,1,4].
-- Delete the last two elements, with score 1 + 4 = 5, nums = [6].
-It can be proven that we can perform at most 2 operations.
+Explanation:
 
+  We perform the following operations:
+  - Delete the first two elements, with score 3 + 2 = 5, nums = [6,1,4].
+  - Delete the last two elements, with score 1 + 4 = 5, nums = [6].
+
+  It can be proven that we can perform at most 2 operations.
 """
 
 

@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""
+LeetCode 311: Sparse Matrix Multiplication
+
+Given two sparse matrices A of size m x k and B of size k x n, return the
+result of A x B. You may assume that multiplication is always possible.
+"""
 import numpy as np
 
 

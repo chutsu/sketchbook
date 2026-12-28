@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
 LeetCode 408: Valid Word Abbreviation
--------------------------------------
+
 A string can be abbreviated by replacing any number of non-adjacent, non-empty
 substrings with their lengths. The lengths should not have leading zeros.
 
-For example, a string such as "substitution" could be abbreviated as (but not limited to):
+For example, a string such as "substitution" could be abbreviated as
+(but not limited to):
 
     "s10n" ("s ubstitutio n")
     "sub4u4" ("sub stit u tion")
@@ -23,7 +24,6 @@ Given a string word and an abbreviation abbr, return whether the string matches
 the given abbreviation.
 
 A substring is a contiguous non-empty sequence of characters within a string.
-
 """
 
 def valid_word_abbr(word, abbr):

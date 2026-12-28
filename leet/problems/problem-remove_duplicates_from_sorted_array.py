@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-LeetCode 26: Remove duplicates from sorted array
+LeetCode 26: Remove Duplicates from Sorted Array
 
 Given an integer array nums sorted in non-decreasing order, remove the
 duplicates in-place such that each unique element appears only once. The
@@ -14,7 +14,6 @@ need to do the following things:
   unique elements in the order they were present in nums initially. The
   remaining elements of nums are not important as well as the size of nums.
 - Return k.
-
 """
 
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 LeetCode 528: Random Pick with Weight
--------------------------------------
+
 You are given a 0-indexed array of positive integers w where w[i] describes the
 weight of the ith index.
 

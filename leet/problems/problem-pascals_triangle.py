@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-# LeetCode 118: Pascal's Triangle [Easy]
+"""
+LeetCode 118: Pascal's Triangle
+
+Given an integer num_rows, return the first num_rows of Pascal's triangle.
+
+In Pascal's triangle, each number is the sum of the two numbers directly above
+it.
+"""
 
 def pascals_triangle(num_rows):
   # Edge cases

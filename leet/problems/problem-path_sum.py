@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-# LeetCode 112: Path Sum [Medium]
+"""
+LeetCode 112: Path Sum
+
+Given the root of a binary tree and an integer target_sum, determine if the
+tree has a root-to-leaf path such that adding up all the values along the path
+equals target_sum.
+
+A leaf is a node with no children.
+"""
 
 
 def dfs(node, target_sum, target_paths, path):

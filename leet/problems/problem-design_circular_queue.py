@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-LeetCode 622: Design Ciruclar Queue
+LeetCode 622: Design Circular Queue
 
 Design your implementation of the circular queue. The circular queue is a
 linear data structure in which the operations are performed based on FIFO
@@ -40,7 +40,6 @@ Implement the MyCircularQueue class:
 You must solve the problem without using the built-in queue data structure in
 your programming language.
 
-
 -------------------------------------------------------------------------------
 
 Example:
@@ -55,7 +54,6 @@ Example:
   myCircularQueue.deQueue();  // return True
   myCircularQueue.enQueue(4); // return True
   myCircularQueue.Rear();     // return 4
-
 """
 
 

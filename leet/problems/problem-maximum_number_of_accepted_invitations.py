@@ -11,31 +11,49 @@ invitation from a boy.
 
 Return the maximum possible number of accepted invitations.
 
+-------------------------------------------------------------------------------
+
 Example 1:
 
-Input: grid = [[1,1,1],
-               [1,0,1],
-               [0,0,1]]
-Output: 3
+Input:
 
-Explanation: The invitations are sent as follows:
-- The 1st boy invites the 2nd girl.
-- The 2nd boy invites the 1st girl.
-- The 3rd boy invites the 3rd girl.
+  grid = [[1,1,1],
+          [1,0,1],
+          [0,0,1]]
 
+Output:
+
+  3
+
+Explanation:
+
+  The invitations are sent as follows:
+  - The 1st boy invites the 2nd girl.
+  - The 2nd boy invites the 1st girl.
+  - The 3rd boy invites the 3rd girl.
+
+-------------------------------------------------------------------------------
 
 Example 2:
 
-Input: grid = [[1,0,1,0],
-               [1,0,0,0],
-               [0,0,1,0],
-               [1,1,1,0]]
-Output: 3
-Explanation: The invitations are sent as follows:
--The 1st boy invites the 3rd girl.
--The 2nd boy invites the 1st girl.
--The 3rd boy invites no one.
--The 4th boy invites the 2nd girl.
+Input:
+
+  grid = [[1,0,1,0],
+          [1,0,0,0],
+          [0,0,1,0],
+          [1,1,1,0]]
+
+Output:
+
+  3
+
+Explanation:
+
+  The invitations are sent as follows:
+  - The 1st boy invites the 3rd girl.
+  - The 2nd boy invites the 1st girl.
+  - The 3rd boy invites no one.
+  - The 4th boy invites the 2nd girl.
 """
 
 def max_invitations(grid):

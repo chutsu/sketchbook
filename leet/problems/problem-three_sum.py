@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+"""
+LeetCode 15: 3Sum
+
+Given an integer array nums, return all the unique triplets
+[nums[i], nums[j], nums[k]] such that i, j and k are distinct, and the triplet
+sums to target (0 in the original problem).
+
+The solution set must not contain duplicate triplets.
+"""
 
 
 def three_sum(nums, target):

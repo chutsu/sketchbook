@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 LeetCode 766: Toeplitz Matrix
------------------------------
+
 Given an m x n matrix, return true if the matrix is Toeplitz. Otherwise, return
 false.
 

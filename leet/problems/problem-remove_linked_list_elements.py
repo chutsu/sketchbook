@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""
+LeetCode 203: Remove Linked List Elements
+
+Given the head of a linked list and an integer target, remove all the nodes of
+the linked list whose value equals target, and return the new head.
+"""
 
 
 class ListNode:
