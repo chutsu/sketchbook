@@ -1,4 +1,15 @@
 #!/usr/bin/env python3
+"""
+# Binary Tree
+
+A binary tree is a tree where each node has at most two children, left and
+right. These notes cover:
+
+- Traversal: depth-first (recursive and iterative) and breadth-first
+- Maximum and minimum depth
+- Inverting a tree (iterative and recursive)
+- Building a balanced binary search tree (BST) from a sorted array
+"""
 import numpy as np
 
 
@@ -71,7 +82,13 @@ def tree_min_depth(node):
   if node is None:
     return 0
 
-  return 1 + min(tree_max_depth(node.left), tree_max_depth(node.right))
+  # With a missing child, the nearest leaf can only be on the other side
+  if node.left is None:
+    return 1 + tree_min_depth(node.right)
+  if node.right is None:
+    return 1 + tree_min_depth(node.left)
+
+  return 1 + min(tree_min_depth(node.left), tree_min_depth(node.right))
 
 
 def invert_binary_tree_iterative(root):

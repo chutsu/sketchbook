@@ -1,12 +1,26 @@
 #!/usr/bin/env python3
+"""
+# Heap
+
+A heap is a complete binary tree that satisfies the heap property. In a
+max-heap every node is greater than or equal to its children, so the root is
+the largest element. In a min-heap every node is less than or equal to its
+children, so the root is the smallest.
+
+This is an array-based min-heap. The root is at index 1 (index 0 holds a
+sentinel), and for the node at index i:
+
+- Parent: i / 2 (rounded down)
+- Left child: 2i
+- Right child: 2i + 1
+
+Time complexity:
+
+- Insert: O(log n)
+- Build heap: O(n)
+"""
 import sys
 
-"""
-Heap data structure is a complete binary tree that satisfies the heap property,
-where any given node is always greater than its child node(s) and the key of
-the root node is the largest among all other nodes. This is the max-heap
-property. The opposite is a min-heap property.
-"""
 
 class Heap:
   def __init__(self, capacity):
@@ -37,16 +51,16 @@ class Heap:
     if self._is_leaf(index):
       return
 
-    if not (self.heap[index] > self.heap[self._left(index)] or
-            self.heap[index] > self.heap[self._right(index)]):
-      return
+    # Find the smaller child (the last parent may not have a right child)
+    child = self._left(index)
+    right = self._right(index)
+    if right <= self.size and self.heap[right] < self.heap[child]:
+      child = right
 
-    if self.heap[self._left(index)] < self.heap[self._right(index)]:
-      self._swap(index, self._left(index))
-      self._heapify(self._left(index))
-    else:
-      self._swap(index, self._right(index))
-      self._heapify(self._right(index))
+    # Push the value down if it is larger than its smaller child
+    if self.heap[index] > self.heap[child]:
+      self._swap(index, child)
+      self._heapify(child)
 
   def min_heap(self):
     for index in range(int(self.size / 2), 0, -1):
