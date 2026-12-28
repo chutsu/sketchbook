@@ -24,7 +24,7 @@ Why is Quicksort better than Mergesort most of the time?
 --------------------------------------------------------
 
 Quicksort has O(n^2) worst-case runtime and O(n log n) average case runtime.
-However, it’s superior to merge sort in many scenarios because many factors
+However, it's superior to merge sort in many scenarios because many factors
 influence an algorithm's runtime, and, when taking them all together, quicksort
 wins out. Quicksort has O(n^2) worst-case runtime and O(n log n) average case
 runtime.  However, it's superior to merge sort in many scenarios because many
@@ -34,14 +34,14 @@ quick sort wins out.
 In particular, the often-quoted runtime of sorting algorithms refers to the
 number of comparisons or the number of swaps necessary to perform to sort the
 data. This is indeed a good measure of performance, especially since it's
-independent of the underlying hardware design. However, other things – such as
+independent of the underlying hardware design. However, other things - such as
 locality of reference (i.e. do we read lots of elements which are probably in
-cache?) – also play an important role on current hardware. Quicksort in
+cache?) - also play an important role on current hardware. Quicksort in
 particular requires little additional space and exhibits good cache locality,
 and this makes it faster than merge sort in many cases.
 
 In addition, it's very easy to avoid quicksort's worst-case run time of O(n^2)
-almost entirely by using an appropriate choice of the pivot – such as picking
+almost entirely by using an appropriate choice of the pivot - such as picking
 it at random (this is an excellent strategy).
 
 In practice, many modern implementations of quicksort (in particular

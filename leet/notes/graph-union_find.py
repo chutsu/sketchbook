@@ -4,7 +4,7 @@ Union Find
 ==========
 
 Think of Union-Find (also known as a Disjoint Set Union or DSU) as a way to
-keep track of "who belongs to which group" in a room full of people. It’s a
+keep track of "who belongs to which group" in a room full of people. It's a
 data structure that excels at handling two specific questions very quickly:
 
 1. Union: Can you merge these two groups into one?

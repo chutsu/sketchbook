@@ -183,8 +183,8 @@ def _compute_nullspace_basis(pts1: Arr, pts2: Arr) -> tuple[Arr, Arr, Arr, Arr]:
 # Monomial column lookup for _build_constraint_matrix.
 # Variable encoding: 0-1 (constant), 1-x, 2-y, 3-z.
 # Column layout (same as original sympy version):
-#   0-9:   degree 3 (x^3 … z^3)
-#   10-15: degree 2 (x^2 … z^2)
+#   0-9:   degree 3 (x^3 ... z^3)
+#   10-15: degree 2 (x^2 ... z^2)
 #   16-18: degree 1 (x, y, z)
 #   19:    degree 0 (1)
 _MONOMIAL_COL: Arr = np.zeros((4, 4, 4), dtype=np.int32)
@@ -1454,9 +1454,9 @@ def benchmark_summary(R_gt: Arr,
 
     def _fmt(a: list[float]) -> str:
       if len(a) == 0:
-        return f"{'—':>28}"
+        return f"{'-':>28}"
       r_arr: Arr = np.array(a)
-      return f"{r_arr.mean():>12.4e} ± {r_arr.std():>12.4e}"
+      return f"{r_arr.mean():>12.4e} +/- {r_arr.std():>11.4e}"
 
     hdr: str = f"Noise {sigma_px:.1f} px"
     print(f"\n{'='*len(hdr)}")
@@ -1530,9 +1530,9 @@ def outlier_benchmark(R_gt: Arr,
 
     def _fmt(a: list[float]) -> str:
       if len(a) == 0:
-        return f"{'—':>28}"
+        return f"{'-':>28}"
       r_arr: Arr = np.array(a)
-      return f"{r_arr.mean():>12.4e} ± {r_arr.std():>12.4e}"
+      return f"{r_arr.mean():>12.4e} +/- {r_arr.std():>11.4e}"
 
     hdr: str = f"Outliers {outlier_frac*100:.0f}%  (noise {noise_sigma_px:.1f} px)"
     print(f"\n{'='*len(hdr)}")

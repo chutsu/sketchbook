@@ -39,7 +39,7 @@ Capacity = 4::
 Why Track ``size`` Separately?
 ------------------------------
 
-Without ``size``, you cannot distinguish between full and empty — both states
+Without ``size``, you cannot distinguish between full and empty - both states
 have ``head == tail``::
 
     empty: head=2, tail=2

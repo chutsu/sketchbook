@@ -13,8 +13,8 @@ To insert a word, you traverse (or create) nodes for each character in
 sequence, and to search, you follow the same path, checking the end-of-word
 marker if needed.
 
-This structure allows fast operations—O(L) time for insert and lookup, where L
-is the length of the word—making tries especially useful for tasks like
+This structure allows fast operations - O(L) time for insert and lookup, where
+L is the length of the word - making tries especially useful for tasks like
 autocomplete, spell checking, and dictionary lookups.
 """
 

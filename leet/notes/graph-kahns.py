@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Kahn’s Algorithm
+Kahn's Algorithm
 ================
 
-Kahn’s Algorithm is a method for producing a topological sort of a Directed
+Kahn's Algorithm is a method for producing a topological sort of a Directed
 Acyclic Graph (DAG) by iteratively removing nodes with an indegree of zero. It
 starts by placing all nodes that have no incoming edges into a queue; as each
 node is removed and added to the sorted list, the algorithm "deletes" its

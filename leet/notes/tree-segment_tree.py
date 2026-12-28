@@ -36,7 +36,7 @@ When you store a segment tree in an array with the root at index 1::
     right child of node i  =  2*i + 1  (i << 1 | 1)
     parent      of node i  =  i // 2   (i >> 1)
 
-These are just bit operations — extremely fast, and dead simple to remember.
+These are just bit operations - extremely fast, and dead simple to remember.
 
 
 Why 0-index breaks this
@@ -63,15 +63,15 @@ Visualizing the 1-indexed layout
               / \     / \
              4   5   6   7
 
-Notice the pattern — all nodes at the same depth are contiguous, and the index
+Notice the pattern - all nodes at the same depth are contiguous, and the index
 literally encodes the path from root to node in binary::
 
     node 6  =  110 in binary
-                │└─ went right at depth 2
-                └── went left  at depth 1
+                |+- went right at depth 2
+                +-- went left  at depth 1
 
 This binary encoding of the path is a deeper reason the math works out so
-cleanly — each bit tells you which branch was taken.
+cleanly - each bit tells you which branch was taken.
 
 
 Bottom line

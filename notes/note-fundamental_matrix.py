@@ -19,7 +19,7 @@ from xyz import plot_set_axes_equal
 
 
 def skew(t):
-  """Skew-symmetric matrix [t]_×.
+  """Skew-symmetric matrix [t]_x.
 
   Args:
     t: 3-element vector.
@@ -71,7 +71,7 @@ def random_point_cloud(n=30, center=(0.5, 0, 0), spread=0.3):
 
 
 def essential_matrix(R, t):
-  """Essential matrix E = [t]_× @ R.
+  """Essential matrix E = [t]_x @ R.
 
   Args:
     R: 3x3 rotation matrix.
