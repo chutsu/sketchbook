@@ -23,7 +23,8 @@ those are popped off.
 
 DFS and BFS both take O(V + E) time. DFS often uses less memory than BFS,
 because its stack grows with the depth of the graph rather than its width. On
-deep and narrow graphs, such as a long chain, it can use more.
+deep and narrow graphs, such as a long chain, recursive DFS can use more, since
+its call stack holds the whole path.
 
 Applications of DFS include:
 
@@ -32,10 +33,10 @@ Applications of DFS include:
 - Finding a path between V and W in the graph
 - Useful in finding spanning trees & forest
 
-The disadvantage of using DFS is that it is not so useful in finding the shortest
-path. It is used to perform a traversal of a general graph and the idea of DFS
-is to make a path as long as possible and backtrack to add branches also as
-long as possible.
+The disadvantage of using DFS is that it is not so useful in finding the
+shortest path. It is used to perform a traversal of a general graph and the
+idea of DFS is to make a path as long as possible and backtrack to add branches
+also as long as possible.
 """
 
 

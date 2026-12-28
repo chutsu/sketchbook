@@ -4,8 +4,8 @@ Breadth First Search (BFS)
 ==========================
 
 BFS stands for "Breadth First Search", it starts the traversal from the root
-node and then explores the search in the level by level manner, i.e. as close as possible
-from the root node.
+node and then explores the search in the level by level manner, i.e. as close
+as possible from the root node.
 
 BFS can be done with the help of a ``QUEUE`` (FIFO) implementation. This
 algorithm works in a single stage. The visited vertices are removed from the
@@ -13,7 +13,8 @@ queue and then displayed at once.
 
 BFS and DFS both take O(V + E) time. BFS often uses more memory than DFS,
 because its queue grows with the width of the graph rather than its depth. On
-deep and narrow graphs, such as a long chain, it can use less.
+deep and narrow graphs, such as a long chain, it can use less than recursive
+DFS.
 
 Applications of BFS include:
 
