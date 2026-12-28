@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""
+r"""
 KD Tree
 =======
 
@@ -28,7 +28,7 @@ from matplotlib.pylab import plt
 
 
 def squared_euclidean_distance(x, y):
-  """Compute the squared Euclidean distance between point x and y."""
+  r"""Compute the squared Euclidean distance between point x and y."""
   pt_a = np.array(x)
   pt_b = np.array(y)
   dx = pt_a[0] - pt_b[0]
@@ -37,7 +37,7 @@ def squared_euclidean_distance(x, y):
 
 
 def brute_force_nearest_neighbour(query_points, ref_points):
-  """ Brute Force Nearest-Neighbour """
+  r""" Brute Force Nearest-Neighbour """
   neighbours = {}
 
   for query_pt in query_points:
@@ -56,7 +56,7 @@ def brute_force_nearest_neighbour(query_points, ref_points):
 
 
 class Node:
-  """ Binary Node """
+  r""" Binary Node """
   def __init__(self, point=None, left=None, right=None):
     self.point = point
     self.left = left
@@ -64,7 +64,7 @@ class Node:
 
 
 class NearestNeighbour:
-  """ Nearest Neighbour """
+  r""" Nearest Neighbour """
   def __init__(self, point=None, distance=None):
     self.point = point
     self.distance = distance
@@ -96,7 +96,7 @@ def _kdtree_build(k, points, depth):
 
 
 def kdtree(points):
-  """ Construct a k-d tree """
+  r""" Construct a k-d tree """
   k = len(points[0])
   return _kdtree_build(k, list(points), depth=0)
 
@@ -146,7 +146,7 @@ def _kdtree_search(k, node, point, depth, nn):
 
 
 def find_nearest_neighbour_kdtree(root, point):
-  """ Find the nearest neighbour in a k-d tree for a given point """
+  r""" Find the nearest neighbour in a k-d tree for a given point """
   k = len(point)
   depth = 0
   init_point = root.point
