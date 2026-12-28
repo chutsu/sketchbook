@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-# Sorting
+Sorting
+=======
 
 Notes on each sorting algorithm are in their own files:
 
@@ -12,13 +13,15 @@ Notes on each sorting algorithm are in their own files:
 - Heap sort: sort-heap.py
 
 
-## Stable Sort
+Stable Sort
+-----------
 
 A stable sort means that the implementation preserves the input order of equal
 elements in the sorted output.
 
 
-## Why is Quicksort better than Mergesort most of the time?
+Why is Quicksort better than Mergesort most of the time?
+--------------------------------------------------------
 
 Quicksort has O(n^2) worst-case runtime and O(n log n) average case runtime.
 However, it’s superior to merge sort in many scenarios because many factors
@@ -47,7 +50,8 @@ O(n log n), same as merge sort. It achieves this by limiting the recursion
 depth, and switching to a different algorithm (heapsort) once it exceeds log n.
 
 
-## Summary
+Summary
+-------
 
 **Quick sort**: When you don't need a stable sort and average case performance
 matters more than worst case performance. A quick sort is O(n log n) on

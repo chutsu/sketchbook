@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-# Bubble Sort
+Bubble Sort
+===========
 
 - Stable
 - Space complexity: O(1) extra space
@@ -8,6 +9,8 @@
 - Adaptive: O(n) when nearly sorted
 
 **Algorithm**
+
+::
 
     func bubblesort(var a as array)
         for i from 1 to N

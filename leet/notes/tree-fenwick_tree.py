@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+Fenwick Tree
+============
+
 A Fenwick Tree, also known as a Binary Indexed Tree (BIT), is a data structure
 that provides efficient methods for cumulative frequency tables. It allows both
 point updates and prefix sum queries to be performed in O(log n) time, where n

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-# Insertion Sort
+Insertion Sort
+==============
 
 - Stable
 - Time complexity: O(n^2) comparisons and swaps
@@ -10,15 +11,17 @@
 
 **Procedure**
 
-    1. Iterate through the array, starting from the second element:
+1. Iterate through the array, starting from the second element:
 
-        1. Note the element at this index.
-        2. Walk back through the previous elements until you find a smaller
-           element (or the beginning of the array), moving each element up by
-           one.
-        3. Insert the noted element at this point.
+   1. Note the element at this index.
+   2. Walk back through the previous elements until you find a smaller
+      element (or the beginning of the array), moving each element up by
+      one.
+   3. Insert the noted element at this point.
 
 **Algorithm**
+
+::
 
     for i from 1 to N
         key = a[i]
@@ -29,7 +32,6 @@
             j = j - 1
 
         a[j+1] = key
-
 
 Although it is one of the elementary sorting algorithms with O(n^2) worst-case
 time, insertion sort is the algorithm of choice either when the data is nearly

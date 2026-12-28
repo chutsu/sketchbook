@@ -6,7 +6,6 @@ Kruskals Algorithm
 Kruskal’s is a greedy algorithm used to find the Minimum Spanning Tree (MST) of
 a weighted graph. In plain English: it finds the cheapest way to connect all
 "nodes" (like cities or servers) without creating any loops.
-
 """
 
 class UnionFind:

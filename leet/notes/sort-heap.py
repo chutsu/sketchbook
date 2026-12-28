@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-# Heap Sort
+Heap Sort
+=========
 
 - Not stable
 - Space complexity: O(1) extra space
@@ -8,6 +9,8 @@
 - Not really adaptive
 
 **Algorithm**
+
+::
 
     Heapify(A as array, i as int)
         left = 2i
@@ -40,13 +43,12 @@
             n = n - 1
             Heapify(A, 1)
 
-
 **Procedure**
 
-    1. Build a heap with the sorting array, using recursive insertion
-    2. Iterate to extract n times the maximum or minimum element in heap and
-       heapify the heap.
-    3. The extracted elements from a sorted subsequence.
+1. Build a heap with the sorting array, using recursive insertion
+2. Iterate to extract n times the maximum or minimum element in heap and
+   heapify the heap.
+3. The extracted elements from a sorted subsequence.
 
 Heap sort is simple to implement, performs an O(n log n) in-place sort, but is
 not stable. It can be thought of as an improved selection sort: like that

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-# Trie
+Trie
+====
 
 A prefix tree (trie) is a tree-based data structure used to efficiently store
 and retrieve strings by breaking them into characters and sharing common

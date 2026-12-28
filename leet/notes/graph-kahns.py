@@ -11,7 +11,6 @@ outgoing edges, updating the indegrees of its neighbors. Any neighbor whose
 indegree drops to zero is then added to the queue. If all nodes are processed,
 the sort is complete; if any nodes remain, the graph contains a cycle, making a
 topological ordering impossible.
-
 """
 from collections import defaultdict
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-# Heap
+Heap
+====
 
 A heap is a complete binary tree that satisfies the heap property. In a
 max-heap every node is greater than or equal to its children, so the root is

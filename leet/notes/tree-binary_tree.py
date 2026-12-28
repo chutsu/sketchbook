@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-# Binary Tree
+Binary Tree
+===========
 
 A binary tree is a tree where each node has at most two children, left and
 right. These notes cover:

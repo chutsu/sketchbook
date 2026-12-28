@@ -1,4 +1,7 @@
 """
+Dynamic Programming
+===================
+
 1. Visualize Examples
 2. Find an appropriate subproblem
 3. Find relationships amongst subproblem
@@ -7,9 +10,11 @@
 
 
 Longest Increasing Subsequence (LIS)
+------------------------------------
 
-  3 1 8 2 5
+::
 
+    3 1 8 2 5
 
 - All increasing subsequences are subsets of the original sequence
 - All increasing subsequences have a start and end
@@ -17,8 +22,8 @@ Longest Increasing Subsequence (LIS)
 LIS[k] = LIS ending at k
 
 
-
 Common subproblems
+------------------
 
 - Ordered subsequence
 - Random ordered subsequence
@@ -27,7 +32,8 @@ Common subproblems
 - Sub matrix
 
 
-Common DP Problems:
+Common DP Problems
+------------------
 
 - Fibonacci Numbers
 - Zero One Knapsack
@@ -35,11 +41,13 @@ Common DP Problems:
 - Longest Common Subsequence
 - Palindromes
 - DFS + memoization (Longest Increasing Path in a Matrix, Path SUM III)
-- Backtracking + memoization (Regex / Wildcard, Parition to K Equal Sum Subsets)
+- Backtracking + memoization (Regex / Wildcard, Parition to K Equal Sum
+  Subsets)
 - State Machine (Best Time to Buy & Sell Stock)
 
 
-## Multidimensional DP
+Multidimensional DP
+-------------------
 
 Two dimensional DP problems are common, the following framework works
 regardless of the number of dimensions:
@@ -50,22 +58,26 @@ regardless of the number of dimensions:
 - Datastructure to denote visited
 
 
-# Bottom-Up (Tabulation)
+Bottom-Up (Tabulation)
+----------------------
 
 Bottom-up is implemented with iteration and starts at the base cases.
 
-  def fib(n):
-    F = [0 for _ in range(n)]
-    F[0] = 0
-    F[1] = 1
+::
 
-    for i in range(2, n):
-      F[i] = F[i - 1] + F[i - 2]
+    def fib(n):
+      F = [0 for _ in range(n)]
+      F[0] = 0
+      F[1] = 1
 
-    return F[n]
+      for i in range(2, n):
+        F[i] = F[i - 1] + F[i - 2]
+
+      return F[n]
 
 
-# Top-Down (Memoization)
+Top-Down (Memoization)
+----------------------
 
 Top-down is implemented with recursion and made efficient with memoization.
 
@@ -74,16 +86,19 @@ is to memoize the results. Memoizing a results means to store the result of a
 function call, usually in a hashmap or array, to cache the results and avoid
 recalculating the result.
 
-  memo = {}
-  def fib(n):
-    if i == 0 or i == 1:
-      return n
-    if n not in memo:
-      memo[n] = fib(n - 1) + fib(n - 2)
-    return memo[n]
+::
+
+    memo = {}
+    def fib(n):
+      if i == 0 or i == 1:
+        return n
+      if n not in memo:
+        memo[n] = fib(n - 1) + fib(n - 2)
+      return memo[n]
 
 
-## Which is better?
+Which is better?
+----------------
 
 - Bottom up implementation's runtime is generally faster, due to its iterative
   properties over recursion.
@@ -93,7 +108,8 @@ recalculating the result.
   problem in a logical ordering to solve the sub problems.
 
 
-## Strategic Approach to Dynamic Programming
+Strategic Approach to Dynamic Programming
+-----------------------------------------
 
 0. Identify the state. A state is a set of variables that can sufficiently
    describe a scenario.
@@ -109,5 +125,4 @@ recalculating the result.
 3. Base cases. Finding the base cases is often the easiest part of solving a DP
    problem. Question to ask are "What state(s) can I find the answer to without
    using dynamic programming?"
-
 """

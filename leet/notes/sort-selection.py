@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-# Selection Sort
+Selection Sort
+==============
 
 - Not Stable
 - Space complexity: O(1) extra space
@@ -9,11 +10,13 @@
 
 **Procedure**
 
-    1. At each iteration find the smallest entry (the "key") in the unsorted
-       portion of the array.
-    2. Swap the "key" with the i-th entry
+1. At each iteration find the smallest entry (the "key") in the unsorted
+   portion of the array.
+2. Swap the "key" with the i-th entry
 
 **Algorithm**
+
+::
 
     func selection_sort(list)
         max = length(list) - 1
@@ -32,7 +35,6 @@
 
         return list
     end func
-
 
 From the comparisons presented here, one might conclude that selection should
 never be used. It does not adapt to the data in any way, so its runtime is

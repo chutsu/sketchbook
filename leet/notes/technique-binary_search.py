@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-# Binary Search
+Binary Search
+=============
 
 Find a target in a sorted array by repeatedly halving the search range.
 
 - Time complexity: O(log n)
 - Space complexity: O(1)
 
-`binary_search_rotated_list` handles a sorted array of distinct values that has
-been rotated, e.g. [4, 5, 6, 7, 0, 1, 2]. At least one half of the range is
+``binary_search_rotated_list`` handles a sorted array of distinct values that
+has been rotated, e.g. [4, 5, 6, 7, 0, 1, 2]. At least one half of the range is
 always sorted, so check whether the target lies in that half to decide which
 side to keep.
 """

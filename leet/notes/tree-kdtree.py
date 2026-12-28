@@ -10,11 +10,11 @@ points is:
 - Python's timsort at every level of the k-d tree is O(N long N) time
 
 - The construction recursively to the left and right subtrees, where each
-  time the list of points is halved
+  time the list of points is halved::
 
     2 * O(0.5 N log 0.5 N)
 
-  which is less than O(N long N), so therefore _at each level_ it is still
+  which is less than O(N long N), so therefore *at each level* it is still
   O(N log N)
 
 - Beacuse the list of points is halved at each level, there are O(log N)

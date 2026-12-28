@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """
-# Quick Sort
+Quick Sort
+==========
 
 - Not stable
 - Time complexity: Best: O(n log n) Worst: O(n^2)
 - Space complexity: Best: O(log n)
 
 **Algorithm**
+
+::
 
     # choose pivot
     swap a[1, rand(1,n)]
@@ -36,12 +39,13 @@ it will usually transform the worst case into a less frequently occurring
 permutation. In practice, the sorted list usually comes up more often than any
 other permutation, so this improvement is often used.
 
-Quick sort with in-place and unstable partitioning uses only constant additional
-space before making any recursive call. Quick sort must store a constant amount
-of information for each nested recursive call. Since the best case makes at
-most O(log n) nested recursive calls, it uses O(log n) space. However, without
-Sedgewick's trick to limit the recursive calls, in the worst case quick sort
-could make O(n) nested recursive calls and need O(n) auxiliary space.
+Quick sort with in-place and unstable partitioning uses only constant
+additional space before making any recursive call. Quick sort must store a
+constant amount of information for each nested recursive call. Since the best
+case makes at most O(log n) nested recursive calls, it uses O(log n) space.
+However, without Sedgewick's trick to limit the recursive calls, in the worst
+case quick sort could make O(n) nested recursive calls and need O(n) auxiliary
+space.
 
 Practically speaking, O(log n) memory is nothing. For instance, if you were
 to sort 1 billion ints, storing them would require 4 GB, but the stack
