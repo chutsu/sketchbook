@@ -57,3 +57,49 @@ Now A is exhausted, so extend C with the remaining values from B::
 
     C = 1, 2, 3, 4
 """
+
+
+def merge(array, start, mid, end):
+  # Merge the sorted halves array[start:mid] and array[mid:end]. Only the left
+  # half needs copying, since writes never overtake the right half's read index.
+  left = array[start:mid]
+  i = 0
+  j = mid
+  k = start
+
+  while i < len(left) and j < end:
+    # On ties take from the left half, this keeps the sort stable
+    if array[j] < left[i]:
+      array[k] = array[j]
+      j += 1
+    else:
+      array[k] = left[i]
+      i += 1
+    k += 1
+
+  # Add remaining elements from the left half, any that remain in the right half
+  # are already in place
+  while i < len(left):
+    array[k] = left[i]
+    i += 1
+    k += 1
+
+
+def merge_sort(array, start=0, end=None):
+  # Sorts array[start:end] in place
+  if end is None:
+    end = len(array)
+
+  if end - start <= 1:
+    return
+
+  mid = (start + end) // 2
+  merge_sort(array, start, mid)
+  merge_sort(array, mid, end)
+  merge(array, start, mid, end)
+
+
+if __name__ == "__main__":
+  a = [7, 2, 1, 6]
+  merge_sort(a)
+  print(a)

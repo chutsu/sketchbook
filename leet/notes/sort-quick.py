@@ -58,3 +58,46 @@ such as a hard drive, merge sort is the clear winner in terms of speed. It
 minimizes the expensive reads of the external drive and also lends itself well
 to parallel computing.
 """
+import random
+
+
+def partition(array, start, end):
+  # Move a random pivot to the front
+  pivot_idx = random.randrange(start, end)
+  array[start], array[pivot_idx] = array[pivot_idx], array[start]
+  pivot = array[start]
+
+  # Move elements smaller than the pivot to the left, array[start+1:k+1] holds
+  # the ones found so far
+  k = start
+  for i in range(start + 1, end):
+    if array[i] < pivot:
+      k += 1
+      array[k], array[i] = array[i], array[k]
+
+  # Put the pivot between the two parts, this is its final position
+  array[start], array[k] = array[k], array[start]
+  return k
+
+
+def quick_sort(array, start=0, end=None):
+  # Sorts array[start:end] in place
+  if end is None:
+    end = len(array)
+
+  # Recurse into the smaller part and loop over the larger one (Sedgewick's
+  # trick), this limits the recursion depth to O(log n)
+  while end - start > 1:
+    k = partition(array, start, end)
+    if k - start < end - (k + 1):
+      quick_sort(array, start, k)
+      start = k + 1
+    else:
+      quick_sort(array, k + 1, end)
+      end = k
+
+
+if __name__ == "__main__":
+  a = [7, 2, 1, 6]
+  quick_sort(a)
+  print(a)

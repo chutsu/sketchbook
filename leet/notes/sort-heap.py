@@ -53,11 +53,58 @@ Heap Sort
 Heap sort is simple to implement, performs an O(n log n) in-place sort, but is
 not stable. It can be thought of as an improved selection sort: like that
 algorithm, it divides its input into a sorted and an unsorted region, and it
-iteratively shrinks the unsorted region by extracting the smallest element and
+iteratively shrinks the unsorted region by extracting the largest element and
 moving that to the sorted region. The improvement consists of the use of a heap
-data structure rather than a linear-time search to find the minimum.
+data structure rather than a linear-time search to find the maximum.
 
 Although somewhat slower in practice on most machines than a well-implemented
 quicksort, it has the advantage of a more favorable worst-case O(n log n)
 runtime.  Heapsort is an in-place algorithm, but it is not a stable sort.
 """
+
+
+def heapify(array, n, i):
+  # Unlike the pseudocode above, the array is 0-indexed, so the children of i
+  # are at 2i + 1 and 2i + 2. Only the first n elements belong to the heap.
+  #
+  # This is a loop rather than a recursion, so that it uses O(1) extra space.
+  while True:
+    left = 2 * i + 1
+    right = 2 * i + 2
+    largest = i
+
+    if left < n and array[left] > array[largest]:
+      largest = left
+
+    if right < n and array[right] > array[largest]:
+      largest = right
+
+    # Stop when the parent is at least as large as its children
+    if largest == i:
+      return
+
+    # Swap parent with the largest child, and continue down the heap
+    array[i], array[largest] = array[largest], array[i]
+    i = largest
+
+
+def build_heap(array):
+  # Start from the last parent, since leaves are already valid heaps
+  N = len(array)
+  for i in range(N // 2 - 1, -1, -1):
+    heapify(array, N, i)
+
+
+def heap_sort(array):
+  build_heap(array)
+
+  # Move the largest element to the end, then shrink the heap by one
+  for end in range(len(array) - 1, 0, -1):
+    array[0], array[end] = array[end], array[0]
+    heapify(array, end, 0)
+
+
+if __name__ == "__main__":
+  a = [7, 2, 1, 6]
+  heap_sort(a)
+  print(a)
