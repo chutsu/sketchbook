@@ -82,8 +82,6 @@ trees let you navigate with i*2, i*2+1, and i/2, which are branchless,
 cache-friendly, and trivially memorable. It's a case where a small convention
 pays off everywhere else in the code.
 """
-import time
-import random
 
 
 class SegmentTree:

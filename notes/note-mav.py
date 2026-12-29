@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 import numpy as np
-from numpy import rad2deg
 from numpy import deg2rad
 from numpy.linalg import norm
 import matplotlib.pyplot as plt
@@ -9,7 +8,6 @@ from xyz import euler321
 from xyz import tf
 from xyz import wrap_pi
 from xyz import clip_value
-from xyz import plot_mav
 
 
 class PID:

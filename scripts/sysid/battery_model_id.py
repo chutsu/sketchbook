@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 import sys
 
-import rospy
 import rosbag
 
 from scipy.interpolate import interp1d

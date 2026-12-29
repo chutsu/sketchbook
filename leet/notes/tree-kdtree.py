@@ -80,7 +80,6 @@ leaf. This does not rebalance the tree, so it can become deep and slow after
 many insertions, in which case it should be rebuilt.
 """
 import numpy as np
-from matplotlib.pylab import plt
 
 
 def squared_euclidean_distance(x, y):
@@ -244,6 +243,7 @@ if __name__ == "__main__":
   nn_point = find_nearest_neighbour_kdtree(tree, (8, 9))
   print(nn_point)
 
+  # from matplotlib.pylab import plt
   # ref_points = np.array(ref_points)
   # query_points = np.array(query_points)
   # plt.plot(ref_points[:, 0], ref_points[:, 1], ".")

@@ -2,14 +2,11 @@
 import numpy as np
 from numpy import eye
 from numpy import tan
-import matplotlib.pyplot as plt
 
 from xyz import euler321
 from xyz import tf
 from xyz import normalize
 from xyz import plot_tf
-from xyz import plot_bbox
-from xyz import plot_set_axes_equal
 
 
 def float_to_uint10(x, min_val=0.0, max_val=1.0):

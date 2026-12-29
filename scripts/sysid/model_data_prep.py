@@ -1,16 +1,9 @@
 #!/usr/bin/env python
 import sys
-import math
-from math import atan2
-from math import asin
-from math import degrees
-from collections import namedtuple
 
 import numpy as np
-from scipy import signal
 
 import rosbag
-import rospy
 
 from common import *
 

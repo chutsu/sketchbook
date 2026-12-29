@@ -83,7 +83,6 @@ and O(n) in the worst case.
 A balanced BST can be built from a sorted array by using the middle element as
 the root, then doing the same with the left and right halves for its subtrees.
 """
-import numpy as np
 
 
 class TreeNode:

@@ -1954,7 +1954,6 @@ def pose_diff(pose0, pose1):
 import matplotlib.pyplot as plt
 import matplotlib.patches
 import matplotlib.transforms
-from mpl_toolkits.mplot3d.axes3d import Axes3D
 
 
 def plot_bbox(ax, center, size):
