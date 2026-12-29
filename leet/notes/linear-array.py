@@ -20,7 +20,7 @@ overwritten before it has been moved.
 
 if __name__ == "__main__":
   # Append to end of array
-  arr = [None] * 6
+  arr = [0] * 6
   for i in range(len(arr)):
     arr[i] = i
   print(arr)
@@ -28,7 +28,7 @@ if __name__ == "__main__":
   # Prepend at the start of array
   arr = [i for i in range(6)]
   # -- Create space for new element
-  arr.append(None)
+  arr.append(0)
   # -- Shift everything to the right by one
   for i in range(len(arr) - 1, 0, -1):
     arr[i] = arr[i - 1]
@@ -41,7 +41,7 @@ if __name__ == "__main__":
   insert_val = 8
   arr = [i for i in range(6)]
   # -- Create space for new element
-  arr.append(None)
+  arr.append(0)
   # -- Shift
   for i in range(len(arr) - 1, insert_idx, -1):
     arr[i] = arr[i - 1]
