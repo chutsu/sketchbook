@@ -28,8 +28,15 @@ How it Works
 
 For the graph in the example below, from A to E::
 
-    A -> B (4)    B -> D (3)    C -> B (1)    D -> E (1)
-    A -> C (2)    B -> E (1)    C -> D (5)
+    A ---4--> B ---1--> E
+    |        ^|         ^
+    |       / |         |
+    |      /  |         |
+    2     1   3         1
+    |    /    |         |
+    |   /     |         |
+    v  /      v         |
+    C ---5--> D --------+
 
     remove   updated distances
     A (0)    B = 4, C = 2

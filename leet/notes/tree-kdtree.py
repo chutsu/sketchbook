@@ -165,9 +165,9 @@ def kdtree_insert(tree, point, depth):
     return Node(point)
 
   if point[axis] < tree.point[axis]:
-    tree.left = kdtree_insert(tree, point, depth + 1)
+    tree.left = kdtree_insert(tree.left, point, depth + 1)
   else:
-    tree.right = kdtree_insert(tree, point, depth + 1)
+    tree.right = kdtree_insert(tree.right, point, depth + 1)
 
   return tree
 
