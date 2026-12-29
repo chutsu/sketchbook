@@ -23,12 +23,12 @@ class SparseVector:
     s = 0
 
     if len(self.data) < len(vec.data):
-      for i, val in self.data.items():
+      for i, _ in self.data.items():
         if i in vec.data:
           s += vec.data[i] * self.data[i]
 
     else:
-      for i, val in vec.data.items():
+      for i, _ in vec.data.items():
         if i in self.data:
           s += vec.data[i] * self.data[i]
 
