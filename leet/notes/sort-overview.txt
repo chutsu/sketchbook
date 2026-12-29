@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-r"""
 Sorting
 =======
 
@@ -26,10 +24,7 @@ Why is Quicksort better than Mergesort most of the time?
 Quicksort has O(n^2) worst-case runtime and O(n log n) average case runtime.
 However, it's superior to merge sort in many scenarios because many factors
 influence an algorithm's runtime, and, when taking them all together, quicksort
-wins out. Quicksort has O(n^2) worst-case runtime and O(n log n) average case
-runtime.  However, it's superior to merge sort in many scenarios because many
-factors influence an algorithm's runtime, and, when taking them all together,
-quick sort wins out.
+wins out.
 
 In particular, the often-quoted runtime of sorting algorithms refers to the
 number of comparisons or the number of swaps necessary to perform to sort the
@@ -97,8 +92,3 @@ number of radix digits.
 
 **Bucket sort**: When you can guarantee that your input is approximately
 uniformly distributed.
-"""
-
-
-if __name__ == "__main__":
-  print(__doc__)
