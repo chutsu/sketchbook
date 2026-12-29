@@ -4,12 +4,84 @@ Binary Tree
 ===========
 
 A binary tree is a tree where each node has at most two children, left and
-right. These notes cover:
+right. The examples below use this tree::
 
-- Traversal: depth-first (recursive and iterative) and breadth-first
-- Maximum and minimum depth
-- Inverting a tree (iterative and recursive)
-- Building a balanced binary search tree (BST) from a sorted array
+        A
+       / \
+      B   C
+         / \
+        D   E
+       /
+      F
+
+- Root: the node at the top, it has no parent (A)
+- Leaf: a node without children (B, E, F)
+- Depth of a tree: here the number of nodes from the root to a leaf, the
+  maximum depth is 4 (A, C, D, F) and the minimum depth is 2 (A, B)
+- Balanced: the depths of the left and right subtrees of every node differ by
+  at most one, so the depth is O(log n). In the worst case every node has only
+  one child, the tree is then a linked list with a depth of O(n).
+
+
+Traversal
+---------
+
+Depth-first search (DFS) follows one branch down to a leaf before moving on to
+the next. The order depends on when a node is visited relative to its children:
+
+- Pre-order (node, left, right): A, B, C, D, F, E
+- In-order (left, node, right): B, A, F, D, C, E
+- Post-order (left, right, node): B, F, D, E, C, A
+
+Breadth-first search (BFS) visits the tree level by level:
+
+- Level-order: A, B, C, D, E, F
+
+``tree_dfs_recursive()`` and ``tree_dfs_iterative()`` are pre-order, the other
+two orders are ``tree_dfs_inorder()`` and ``tree_dfs_postorder()``. Recursive
+versions use the call stack and the iterative version uses its own stack, while
+BFS uses a queue. Every traversal visits each node once. DFS needs memory for
+the depth of the tree, and BFS for its widest level.
+
+When to use which:
+
+- Pre-order: copy a tree, since parents are visited before their children
+- In-order: get the values of a binary search tree in sorted order
+- Post-order: when a node needs the results of its children first, such as the
+  depth of a tree
+- Level-order: find the node closest to the root
+
+
+Maximum and Minimum Depth
+-------------------------
+
+The maximum depth is one more than the deeper of the two subtrees::
+
+    max_depth(node) = 1 + max(max_depth(left), max_depth(right))
+
+The minimum depth is the distance to the nearest leaf. It is not enough to swap
+max for min, because a missing child has a depth of 0 but is not a leaf. If a
+node has only one child, only that side counts.
+
+
+Inverting a Tree
+----------------
+
+Inverting mirrors a tree by swapping the left and right child of every node.
+The recursive version changes the tree in-place, the iterative version leaves
+it as it is and returns a new tree.
+
+
+Binary Search Tree (BST)
+------------------------
+
+In a binary search tree all values in the left subtree of a node are smaller
+than the node, and all values in the right subtree are larger. Each comparison
+rules out one subtree, so a search takes O(log n) time if the tree is balanced,
+and O(n) in the worst case.
+
+A balanced BST can be built from a sorted array by using the middle element as
+the root, then doing the same with the left and right halves for its subtrees.
 """
 import numpy as np
 
@@ -37,6 +109,24 @@ def tree_dfs_recursive(node):
 
   if node.right:
     tree_dfs_recursive(node.right)
+
+
+def tree_dfs_inorder(node):
+  if node is None:
+    return
+
+  tree_dfs_inorder(node.left)
+  print(node.value)
+  tree_dfs_inorder(node.right)
+
+
+def tree_dfs_postorder(node):
+  if node is None:
+    return
+
+  tree_dfs_postorder(node.left)
+  tree_dfs_postorder(node.right)
+  print(node.value)
 
 
 def tree_bfs_iterative(tree):
@@ -162,6 +252,8 @@ if __name__ == "__main__":
   t = Tree(A)
 
   # tree_dfs_recursive(A)
+  # tree_dfs_inorder(A)
+  # tree_dfs_postorder(A)
   # tree_bfs_iterative(t)
   # tree_dfs_iterative(t)
   # print(f"Max depth: {tree_max_depth(A)}")
