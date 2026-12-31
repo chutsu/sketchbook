@@ -81,8 +81,8 @@ def spiral_order(matrix):
 def spiral_order_compact(matrix):
   result = []
   while matrix:
-    result.append(matrix.pop(0))
-    matrix = list(zip(*matrix))[::-1]
+    result.extend(matrix[0])
+    matrix = list(zip(*matrix[1:]))[::-1]
   return result
 
 
@@ -90,8 +90,10 @@ if __name__ == "__main__":
   matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
   solution = [1, 2, 3, 6, 9, 8, 7, 4, 5]
 
-  result = spiral_order(matrix)
-  assert (solution[i] == result[i] for i in range(len(solution)))
+  assert spiral_order(matrix) == solution
+  assert spiral_order_compact(matrix) == solution
 
-  result = spiral_order_compact(matrix)
-  assert (solution[i] == result[i] for i in range(len(solution)))
+  matrix = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]
+  solution = [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]
+  assert spiral_order(matrix) == solution
+  assert spiral_order_compact(matrix) == solution

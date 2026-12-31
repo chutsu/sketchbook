@@ -54,6 +54,9 @@ def print_linked_list(head):
 
 
 def rotate_list(head, k):
+  if head is None:
+    return None
+
   dummy = ListNode(0, head)
 
   # Go to last node
@@ -84,3 +87,5 @@ if __name__ == "__main__":
   print_linked_list(head)
   new_head = rotate_list(head, k)
   print_linked_list(new_head)
+
+  assert rotate_list(None, 1) is None

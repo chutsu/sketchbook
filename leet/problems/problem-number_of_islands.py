@@ -20,7 +20,7 @@ def island_dfs(M, r, c, visited):
   if c < 0 or c >= len(M[0]):
     return
 
-  if M[r][c] != 1:
+  if M[r][c] != "1":
     return
 
   visited[key] = 1
@@ -36,7 +36,7 @@ def count_islands(M):
   num_islands = 0
   for r in range(len(M)):
     for c in range(len(M[0])):
-      if f"{r}-{c}" not in visited and M[r][c] != 0:
+      if f"{r}-{c}" not in visited and M[r][c] == "1":
         island_dfs(M, r, c, visited)
         num_islands += 1
 
@@ -46,11 +46,11 @@ def count_islands(M):
 if __name__ == "__main__":
   # yapf:enable
   M = [
-    [1, 1, 0, 0, 0],
-    [0, 1, 0, 0, 1],
-    [1, 0, 0, 1, 1],
-    [0, 0, 0, 0, 0],
-    [1, 0, 1, 0, 1]
+    ["1", "1", "0", "0", "0"],
+    ["0", "1", "0", "0", "1"],
+    ["1", "0", "0", "1", "1"],
+    ["0", "0", "0", "0", "0"],
+    ["1", "0", "1", "0", "1"]
   ]
   # yapf:disable
 
@@ -59,3 +59,4 @@ if __name__ == "__main__":
     print(row)
   print()
   print(count_islands(M))
+  assert count_islands(M) == 6

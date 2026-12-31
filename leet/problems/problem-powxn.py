@@ -13,7 +13,10 @@ def myPow(x, n):
   elif n == -1:
     return 1.0 / x
 
-  return myPow(x, n // 2) * myPow(x, n // 2) * myPow(x, n % 2)
+  half = myPow(x, n // 2)
+  return half * half * myPow(x, n % 2)
 
 if __name__ == "__main__":
   assert myPow(2, 10) == 1024
+  assert myPow(2, -2) == 0.25
+  assert myPow(1.0, 2**31 - 1) == 1.0

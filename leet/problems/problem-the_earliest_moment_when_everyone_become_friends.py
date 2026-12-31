@@ -46,14 +46,14 @@ def find_moment(logs, n):
   uf = UnionFind(n)
 
   num_groups = n
-  for timestamp, x, y in logs:
+  for timestamp, x, y in sorted(logs):
     if uf.union(x, y):
       num_groups -= 1
 
     if num_groups == 1:
       return timestamp
 
-  return None
+  return -1
 
 
 if __name__ == "__main__":
@@ -70,3 +70,6 @@ if __name__ == "__main__":
   n = 6
   expected = 20190301
   assert find_moment(logs, n) == expected
+
+  assert find_moment([[5, 0, 1], [1, 1, 2]], 3) == 5
+  assert find_moment([[1, 0, 1]], 3) == -1

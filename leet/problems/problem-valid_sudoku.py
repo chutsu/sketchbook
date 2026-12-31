@@ -30,7 +30,7 @@ def is_valid_sudoku(board):
         continue
 
       x = board[r][c]
-      if x in rows[r] or x in cols[r] or x in squares[(r // 3, c // 3)]:
+      if x in rows[r] or x in cols[c] or x in squares[(r // 3, c // 3)]:
         return False
 
       rows[r].add(x)
@@ -62,3 +62,9 @@ if __name__ == "__main__":
                    [".", ".", ".", "4", "1", "9", ".", ".", "5"],
                    [".", ".", ".", ".", "8", ".", ".", "7", "9"]]
   assert (is_valid_sudoku(invalid_board) is False)
+
+  # Same digit in row 0, column 8 and row 8, column 0 is valid
+  sparse_board = [["."] * 9 for _ in range(9)]
+  sparse_board[0][8] = "3"
+  sparse_board[8][0] = "3"
+  assert (is_valid_sudoku(sparse_board) is True)

@@ -45,6 +45,9 @@ def print_tree(root):
 
 
 def invert_binary_tree_iterative(root):
+  if root is None:
+    return None
+
   new_root = TreeNode(root.value)
 
   queue = [root]
@@ -94,3 +97,6 @@ if __name__ == "__main__":
   print_tree(node_4)
   print_tree(invert_binary_tree_iterative(node_4))
   print_tree(invert_binary_tree_recursive(node_4))
+
+  assert invert_binary_tree_iterative(None) is None
+  assert invert_binary_tree_recursive(None) is None

@@ -17,18 +17,15 @@ Return k after placing the final result in the first k slots of nums.
 Do not allocate extra space for another array. You must do this by modifying
 the input array in-place with O(1) extra memory.
 """
-import collections
 
 
 def remove_duplicates(nums):
-  counter = collections.defaultdict(int)
-
   index = 0
-  for i, v in enumerate(nums):
-    if v not in counter or counter[v] < 2:
-      nums[index] = nums[i]
+  for v in nums:
+    # Keep v unless the last two kept values are both v
+    if index < 2 or nums[index - 2] != v:
+      nums[index] = v
       index += 1
-    counter[v] += 1
 
   return index
 

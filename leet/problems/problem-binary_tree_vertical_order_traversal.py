@@ -17,7 +17,7 @@ class TreeNode:
     self.value = value
 
   def __str__(self):
-    return self.value
+    return str(self.value)
 
   def __repr__(self):
     return str(self.value)
@@ -30,7 +30,7 @@ def vertical_order_traversal(root):
   q = [(root, 0)]
   while len(q):
     n, level = q.pop(0)
-    columns[level].append(n)
+    columns[level].append(n.value)
 
     if n.left:
       q.append((n.left, level - 1))
@@ -53,7 +53,7 @@ if __name__ == "__main__":
   n3 = TreeNode(3, n9, n20)
 
   results = vertical_order_traversal(n3)
-  print(results)
+  assert results == [[9], [3, 15], [20], [7]]
 
 
   """
@@ -70,4 +70,4 @@ if __name__ == "__main__":
   n3 = TreeNode(3, n9, n8)
 
   results = vertical_order_traversal(n3)
-  print(results)
+  assert results == [[4], [9], [3, 0, 1], [8], [7]]

@@ -23,14 +23,15 @@ def two_sum_with_map(nums, target):
 
 
 def two_sum_with_two_pointers(nums, target):
-  nums = sorted(nums)
+  # Sort the indices by value, so the original positions are kept
+  indices = sorted(range(len(nums)), key=lambda i: nums[i])
   left = 0
   right = len(nums) - 1
 
   while left < right:
-    s = nums[left] + nums[right]
+    s = nums[indices[left]] + nums[indices[right]]
     if s == target:
-      return [left, right]
+      return sorted([indices[left], indices[right]])
 
     if s > target:
       right -= 1
@@ -60,3 +61,8 @@ if __name__ == "__main__":
   target = 13
   result = two_sum_with_two_pointers(nums, target)
   assert (result[0] == 0 and result[1] == 2)
+
+  nums = [3, 2, 4]
+  target = 6
+  result = two_sum_with_two_pointers(nums, target)
+  assert (result[0] == 1 and result[1] == 2)

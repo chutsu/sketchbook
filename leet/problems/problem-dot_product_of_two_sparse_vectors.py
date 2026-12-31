@@ -23,7 +23,8 @@ class SparseVector:
   def __init__(self, nums):
     self.data = {}
     for i, val in enumerate(nums):
-      self.data[i] = val
+      if val != 0:
+        self.data[i] = val
 
   def dotProduct(self, vec):
     s = 0
@@ -31,12 +32,12 @@ class SparseVector:
     if len(self.data) < len(vec.data):
       for i, val in self.data.items():
         if i in vec.data:
-          s += vec.data[i] * self.data[i]
+          s += val * vec.data[i]
 
     else:
       for i, val in vec.data.items():
         if i in self.data:
-          s += vec.data[i] * self.data[i]
+          s += val * self.data[i]
 
     return s
 
@@ -46,4 +47,5 @@ if __name__ == "__main__":
   nums2 = [0, 3, 0, 4, 0]
   v1 = SparseVector(nums1)
   v2 = SparseVector(nums2)
+  assert v1.data == {0: 1, 3: 2, 4: 3}
   assert v1.dotProduct(v2) == 8

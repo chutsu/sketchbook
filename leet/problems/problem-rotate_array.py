@@ -36,6 +36,7 @@ def rev(nums, l, r):
 
 def rotate_array(nums, k):
   n = len(nums)
+  k = k % n
   rev(nums, 0, n - 1)  # Reverse entire array
   rev(nums, 0, k - 1)  # Reverse front portion
   rev(nums, k, n - 1)  # Reverse end portion
@@ -47,3 +48,7 @@ if __name__ == "__main__":
 
   rotate_array(nums, k)
   assert nums == [5, 6, 7, 1, 2, 3, 4]
+
+  nums = [1, 2]
+  rotate_array(nums, 3)
+  assert nums == [2, 1]

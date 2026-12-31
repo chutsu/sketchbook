@@ -43,6 +43,9 @@ Output:
 
 
 def convert(num):
+  if num == 0:
+    return "Zero"
+
   mp = {
       1000000000: "Billion",
       1000000: "Million",
@@ -92,8 +95,6 @@ def convert(num):
 
 
 if __name__ == "__main__":
-  num = 123
-  print(convert(num))
-
-  # num = 1233
-  # print(convert(num))
+  assert convert(0) == "Zero"
+  assert convert(123) == "One Hundred Twenty Three"
+  assert convert(12345) == "Twelve Thousand Three Hundred Forty Five"

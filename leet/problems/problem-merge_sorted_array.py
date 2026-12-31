@@ -38,11 +38,12 @@ def merge(nums1, m, nums2, n):
   b = n - 1
   i = m + n - 1
 
-  while i >= 0:
-    if a >= 0 and b >= 0 and nums1[a] > nums2[b]:
+  # Once nums2 is used up, the rest of nums1 is already in place
+  while b >= 0:
+    if a >= 0 and nums1[a] > nums2[b]:
       nums1[i] = nums1[a]
       a -= 1
-    elif a >= 0 and b >= 0 and nums1[a] <= nums2[b]:
+    else:
       nums1[i] = nums2[b]
       b -= 1
 
@@ -59,3 +60,8 @@ if __name__ == "__main__":
   print(nums2)
   merge(nums1, m, nums2, n)
   print(nums1)
+  assert nums1 == [1, 2, 2, 3, 5, 6]
+
+  nums1 = [0]
+  merge(nums1, 0, [1], 1)
+  assert nums1 == [1]

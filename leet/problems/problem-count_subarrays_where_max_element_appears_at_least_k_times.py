@@ -52,10 +52,10 @@ def count(arr, k):
   r = 0
 
   while r < n:
-    k -= (nums[r] == maxnum)
+    k -= (arr[r] == maxnum)
 
     while k == 0:
-      k += (nums[l] == maxnum)
+      k += (arr[l] == maxnum)
       l += 1
 
     ans += l
@@ -72,3 +72,5 @@ if __name__ == "__main__":
   nums = [1, 4, 2, 1]
   k = 3
   assert count(nums, k) == 0
+
+  assert count([2, 2], 1) == 3

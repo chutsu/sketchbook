@@ -11,27 +11,16 @@ the robot can take to reach the bottom-right corner.
 """
 
 
-def dfs(m, n, i, j, results):
-  if i < 0 or i >= m:
-    return
-
-  if j < 0 or j >= n:
-    return
-
-  if i == (m - 1) and j == (n - 1):
-    results.append(1)
-    return
-
-  dfs(m, n, i + 1, j, results)
-  dfs(m, n, i, j + 1, results)
-
-
 def unique_paths(m, n):
-  results = []
-  i = 0
-  j = 0
-  dfs(m, n, i, j, results)
-  return len(results)
+  # There is one way to reach any cell in the first row
+  row = [1] * n
+
+  # Every other cell is reached from above or from the left
+  for _ in range(1, m):
+    for j in range(1, n):
+      row[j] += row[j - 1]
+
+  return row[-1]
 
 
 if __name__ == "__main__":
@@ -40,3 +29,5 @@ if __name__ == "__main__":
   expected_result = 28
   result = unique_paths(m, n)
   assert(result == expected_result)
+
+  assert unique_paths(16, 16) == 155117520

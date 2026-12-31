@@ -62,6 +62,10 @@ Explanation:
 
   There is no such common subsequence, so the result is 0.
 """
+import sys
+
+# The recursive version can go as deep as len(s1) + len(s2)
+sys.setrecursionlimit(10000)
 
 
 def longest_subsequence(s1, s2):
@@ -105,3 +109,8 @@ if __name__ == "__main__":
   text2 = "ace"
   assert longest_subsequence(text1, text2) == 3
   assert longest_subsequence2(text1, text2) == 3
+
+  text1 = "a" * 1000
+  text2 = "b" * 1000
+  assert longest_subsequence(text1, text2) == 0
+  assert longest_subsequence2(text1, text2) == 0

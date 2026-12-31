@@ -15,6 +15,10 @@ are many valid answers, return any of them. If it is impossible to finish all
 courses, return an empty array.
 """
 from collections import defaultdict
+import sys
+
+# The DFS can go as deep as the number of courses
+sys.setrecursionlimit(10000)
 
 
 def solution(num_courses, prerequisites):
@@ -55,3 +59,7 @@ if __name__ == "__main__":
   num_courses = 5
   prerequisites = [(0, 1), (0, 2), (1, 3), (1, 4), (3, 4)]
   print(solution(num_courses, prerequisites))
+
+  # Each course depends on the next one
+  prerequisites = [(i, i + 1) for i in range(1999)]
+  assert solution(2000, prerequisites) == list(range(1999, -1, -1))

@@ -46,7 +46,7 @@ def dfs(node, target_sum, target_paths, path):
 def has_path_sum(root, target_sum):
   target_paths = []
   dfs(root, target_sum, target_paths, [root])
-  return len(target_paths)
+  return len(target_paths) > 0
 
 
 if __name__ == "__main__":
@@ -63,6 +63,6 @@ if __name__ == "__main__":
   n8 = TreeNode(8, TreeNode(13), TreeNode(4))
   root = TreeNode(5, n4, n8)
 
-  assert has_path_sum(root, 22)
-  assert not has_path_sum(root, 5)
-  assert not has_path_sum(None, 0)
+  assert has_path_sum(root, 22) is True
+  assert has_path_sum(root, 5) is False
+  assert has_path_sum(None, 0) is False

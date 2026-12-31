@@ -26,6 +26,9 @@ class TreeNode:
 
 
 def convert(root):
+  if root is None:
+    return None
+
   # Get all the nodes in the tree via BST
   queue = [root]
   for node in queue:
@@ -70,3 +73,5 @@ if __name__ == "__main__":
   for i in range(5):
     assert head.value == (i + 1)
     head = head.right
+
+  assert convert(None) is None

@@ -45,14 +45,20 @@ def process(low, high):
       elif num > high:
         break
 
-  return ans
+  return sorted(ans)
 
 
 if __name__ == "__main__":
   low = 100
   high = 300
-  print(process(low, high))
+  assert process(low, high) == [123, 234]
 
   low = 1000
   high = 13000
-  print(process(low, high))
+  expected = [1234, 2345, 3456, 4567, 5678, 6789, 12345]
+  assert process(low, high) == expected
+
+  low = 100
+  high = 1300
+  expected = [123, 234, 345, 456, 567, 678, 789, 1234]
+  assert process(low, high) == expected
